@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0",
+  "id": "binary-search",
+  "title": "Бинарный поиск",
+  "description": "Ищем число в отсортированном массиве: каждый раз смотрим в середину и отбрасываем половину, где искомого быть не может.",
+  "topic": "searching",
+  "difficulty": "easy",
+  "locale": "ru",
+  "authors": ["OpenAlgos Team"],
+  "license": "CC-BY-4.0",
+  "code": {
+    "language": "python",
+    "lines": [
+      "def binary_search(a, target):",
+      "    left, right = 0, len(a) - 1",
+      "    while left <= right:",
+      "        mid = (left + right) // 2",
+      "        if a[mid] == target:",
+      "            return mid",
+      "        if a[mid] < target:",
+      "            left = mid + 1",
+      "        else:",
+      "            right = mid - 1",
+      "    return -1"
+    ]
+  },
+  "roles": {
+    "range": {"label": "Ещё ищем здесь", "color": "blue"},
+    "mid": {"label": "Середина", "color": "yellow"},
+    "found": {"label": "Нашли", "color": "green"},
+    "dropped": {"label": "Отброшено", "color": "gray"}
+  },
+  "structures": [
+    {"id": "a", "type": "array", "label": "a"},
+    {"id": "vars", "type": "variables", "label": "Переменные"}
+  ],
+  "steps": [
+    {
+      "line": 2,
+      "comment": "Ищем 23 в отсортированном массиве из 10 чисел. Сначала подходит весь массив: left = 0, right = 9.",
+      "state": {
+        "a": {"values": [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], "highlight": {"range": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}, "pointers": {"left": 0, "right": 9}},
+        "vars": {"values": {"target": 23, "left": 0, "right": 9, "mid": "—"}}
+      }
+    },
+    {
+      "line": 3,
+      "comment": "left = 0 ≤ right = 9: в отрезке ещё есть числа, продолжаем.",
+      "state": {
+        "a": {"values": [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], "highlight": {"range": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}, "pointers": {"left": 0, "right": 9}},
+        "vars": {"values": {"target": 23, "left": 0, "right": 9, "mid": "—"}}
+      }
+    },
+    {
+      "line": 4,
+      "comment": "Середина отрезка: mid = (0 + 9) // 2 = 4, там a[4] = 16.",
+      "state": {
+        "a": {"values": [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], "highlight": {"range": [0, 1, 2, 3, 5, 6, 7, 8, 9], "mid": [4]}, "pointers": {"left": 0, "mid": 4, "right": 9}},
+        "vars": {"values": {"target": 23, "left": 0, "right": 9, "mid": 4}}
+      }
+    },
+    {
+      "line": 5,
+      "comment": "a[4] = 16 ≠ 23, ищем дальше.",
+      "state": {
+        "a": {"values": [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], "highlight": {"range": [0, 1, 2, 3, 5, 6, 7, 8, 9], "mid": [4]}, "pointers": {"left": 0, "mid": 4, "right": 9}},
+        "vars": {"values": {"target": 23, "left": 0, "right": 9, "mid": 4}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "16 < 23: искомое правее середины. Всё слева от mid вместе с ним можно отбросить.",
+      "state": {
+        "a": {"values": [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], "highlight": {"range": [0, 1, 2, 3, 5, 6, 7, 8, 9], "mid": [4]}, "pointers": {"left": 0, "mid": 4, "right": 9}},
+        "vars": {"values": {"target": 23, "left": 0, "right": 9, "mid": 4}}
+      }
+    },
+    {
+      "line": 8,
+      "comment": "Сдвигаем левую границу: left = 5.",
+      "state": {
+        "a": {"values": [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], "highlight": {"range": [5, 6, 7, 8, 9], "dropped": [0, 1, 2, 3, 4]}, "pointers": {"left": 5, "right": 9}},
+        "vars": {"values": {"target": 23, "left": 5, "right": 9, "mid": "—"}}
+      }
+    },
+    {
+      "line": 3,
+      "comment": "left = 5 ≤ right = 9: в отрезке ещё есть числа, продолжаем.",
+      "state": {
+        "a": {"values": [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], "highlight": {"range": [5, 6, 7, 8, 9], "dropped": [0, 1, 2, 3, 4]}, "pointers": {"left": 5, "right": 9}},
+        "vars": {"values": {"target": 23, "left": 5, "right": 9, "mid": "—"}}
+      }
+    },
+    {
+      "line": 4,
+      "comment": "Середина отрезка: mid = (5 + 9) // 2 = 7, там a[7] = 56.",
+      "state": {
+        "a": {"values": [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], "highlight": {"range": [5, 6, 8, 9], "mid": [7], "dropped": [0, 1, 2, 3, 4]}, "pointers": {"left": 5, "mid": 7, "right": 9}},
+        "vars": {"values": {"target": 23, "left": 5, "right": 9, "mid": 7}}
+      }
+    },
+    {
+      "line": 5,
+      "comment": "a[7] = 56 ≠ 23, ищем дальше.",
+      "state": {
+        "a": {"values": [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], "highlight": {"range": [5, 6, 8, 9], "mid": [7], "dropped": [0, 1, 2, 3, 4]}, "pointers": {"left": 5, "mid": 7, "right": 9}},
+        "vars": {"values": {"target": 23, "left": 5, "right": 9, "mid": 7}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "56 > 23: искомое левее середины. Всё справа от mid вместе с ним можно отбросить.",
+      "state": {
+        "a": {"values": [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], "highlight": {"range": [5, 6, 8, 9], "mid": [7], "dropped": [0, 1, 2, 3, 4]}, "pointers": {"left": 5, "mid": 7, "right": 9}},
+        "vars": {"values": {"target": 23, "left": 5, "right": 9, "mid": 7}}
+      }
+    },
+    {
+      "line": 10,
+      "comment": "Сдвигаем правую границу: right = 6.",
+      "state": {
+        "a": {"values": [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], "highlight": {"range": [5, 6], "dropped": [0, 1, 2, 3, 4, 7, 8, 9]}, "pointers": {"left": 5, "right": 6}},
+        "vars": {"values": {"target": 23, "left": 5, "right": 6, "mid": "—"}}
+      }
+    },
+    {
+      "line": 3,
+      "comment": "left = 5 ≤ right = 6: в отрезке ещё есть числа, продолжаем.",
+      "state": {
+        "a": {"values": [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], "highlight": {"range": [5, 6], "dropped": [0, 1, 2, 3, 4, 7, 8, 9]}, "pointers": {"left": 5, "right": 6}},
+        "vars": {"values": {"target": 23, "left": 5, "right": 6, "mid": "—"}}
+      }
+    },
+    {
+      "line": 4,
+      "comment": "Середина отрезка: mid = (5 + 6) // 2 = 5, там a[5] = 23.",
+      "state": {
+        "a": {"values": [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], "highlight": {"range": [6], "mid": [5], "dropped": [0, 1, 2, 3, 4, 7, 8, 9]}, "pointers": {"left": 5, "mid": 5, "right": 6}},
+        "vars": {"values": {"target": 23, "left": 5, "right": 6, "mid": 5}}
+      }
+    },
+    {
+      "line": 5,
+      "comment": "a[5] = 23 — это и есть 23. Нашли!",
+      "state": {
+        "a": {"values": [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], "highlight": {"range": [6], "found": [5], "dropped": [0, 1, 2, 3, 4, 7, 8, 9]}, "pointers": {"left": 5, "mid": 5, "right": 6}},
+        "vars": {"values": {"target": 23, "left": 5, "right": 6, "mid": 5}}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Возвращаем индекс 5. Хватило 3 проверок середины, а поиск подряд проверил бы 6 чисел.",
+      "state": {
+        "a": {"values": [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], "highlight": {"range": [6], "found": [5], "dropped": [0, 1, 2, 3, 4, 7, 8, 9]}, "pointers": {"left": 5, "mid": 5, "right": 6}},
+        "vars": {"values": {"target": 23, "left": 5, "right": 6, "mid": 5}}
+      }
+    }
+  ]
+}
