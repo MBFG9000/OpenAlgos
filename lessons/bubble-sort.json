@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bubble-sort",
+  "title": "Сортировка пузырьком",
+  "description": "Соседние элементы сравниваются и меняются местами, пока массив не станет упорядоченным.",
+  "topic": "sorting",
+  "difficulty": "easy",
+  "locale": "ru",
+  "authors": ["OpenAlgos Team"],
+  "license": "CC-BY-4.0",
+  "code": {
+    "language": "python",
+    "lines": [
+      "def bubble_sort(a):",
+      "    n = len(a)",
+      "    for i in range(n):",
+      "        for j in range(n - 1 - i):",
+      "            if a[j] > a[j + 1]:",
+      "                a[j], a[j + 1] = a[j + 1], a[j]"
+    ]
+  },
+  "roles": {
+    "compare": {"label": "Сравниваем", "color": "yellow"},
+    "swap": {"label": "Меняем", "color": "red"},
+    "sorted": {"label": "На месте", "color": "green"}
+  },
+  "structures": [
+    {"id": "a", "type": "array", "label": "a"},
+    {"id": "vars", "type": "variables", "label": "Переменные"}
+  ],
+  "steps": [
+    {
+      "line": 2,
+      "comment": "Массив из 4 элементов. Будем сравнивать соседей и менять их местами, если они стоят не по порядку.",
+      "state": {"a": {"values": [5, 3, 8, 1]}, "vars": {"values": {"n": 4}}}
+    },
+    {
+      "line": 5,
+      "comment": "Сравниваем a[0] = 5 и a[1] = 3: 5 > 3, порядок неверный.",
+      "state": {
+        "a": {"values": [5, 3, 8, 1], "highlight": {"compare": [0, 1]}, "pointers": {"j": 0}},
+        "vars": {"values": {"n": 4, "i": 0, "j": 0}}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Меняем 5 и 3 местами: большее число сдвигается вправо.",
+      "state": {
+        "a": {"values": [3, 5, 8, 1], "highlight": {"swap": [0, 1]}, "pointers": {"j": 0}},
+        "vars": {"values": {"n": 4, "i": 0, "j": 0}}
+      }
+    },
+    {
+      "line": 5,
+      "comment": "Сравниваем a[1] = 5 и a[2] = 8: 5 ≤ 8, порядок верный, ничего не меняем.",
+      "state": {
+        "a": {"values": [3, 5, 8, 1], "highlight": {"compare": [1, 2]}, "pointers": {"j": 1}},
+        "vars": {"values": {"n": 4, "i": 0, "j": 1}}
+      }
+    },
+    {
+      "line": 5,
+      "comment": "Сравниваем a[2] = 8 и a[3] = 1: 8 > 1, порядок неверный.",
+      "state": {
+        "a": {"values": [3, 5, 8, 1], "highlight": {"compare": [2, 3]}, "pointers": {"j": 2}},
+        "vars": {"values": {"n": 4, "i": 0, "j": 2}}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Меняем 8 и 1 местами: большее число сдвигается вправо. Проход i = 0 закончен: a[3] = 8 — самое большое из оставшихся, оно на своём месте.",
+      "state": {
+        "a": {"values": [3, 5, 1, 8], "highlight": {"swap": [2, 3], "sorted": [3]}, "pointers": {"j": 2}},
+        "vars": {"values": {"n": 4, "i": 0, "j": 2}}
+      }
+    },
+    {
+      "line": 5,
+      "comment": "Сравниваем a[0] = 3 и a[1] = 5: 3 ≤ 5, порядок верный, ничего не меняем.",
+      "state": {
+        "a": {"values": [3, 5, 1, 8], "highlight": {"compare": [0, 1], "sorted": [3]}, "pointers": {"j": 0}},
+        "vars": {"values": {"n": 4, "i": 1, "j": 0}}
+      }
+    },
+    {
+      "line": 5,
+      "comment": "Сравниваем a[1] = 5 и a[2] = 1: 5 > 1, порядок неверный.",
+      "state": {
+        "a": {"values": [3, 5, 1, 8], "highlight": {"compare": [1, 2], "sorted": [3]}, "pointers": {"j": 1}},
+        "vars": {"values": {"n": 4, "i": 1, "j": 1}}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Меняем 5 и 1 местами: большее число сдвигается вправо. Проход i = 1 закончен: a[2] = 5 — самое большое из оставшихся, оно на своём месте.",
+      "state": {
+        "a": {"values": [3, 1, 5, 8], "highlight": {"swap": [1, 2], "sorted": [2, 3]}, "pointers": {"j": 1}},
+        "vars": {"values": {"n": 4, "i": 1, "j": 1}}
+      }
+    },
+    {
+      "line": 5,
+      "comment": "Сравниваем a[0] = 3 и a[1] = 1: 3 > 1, порядок неверный.",
+      "state": {
+        "a": {
+          "values": [3, 1, 5, 8],
+          "highlight": {"compare": [0, 1], "sorted": [2, 3]},
+          "pointers": {"j": 0}
+        },
+        "vars": {"values": {"n": 4, "i": 2, "j": 0}}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Меняем 3 и 1 местами: большее число сдвигается вправо. Проход i = 2 закончен: a[1] = 3 — самое большое из оставшихся, оно на своём месте. Массив отсортирован.",
+      "state": {
+        "a": {
+          "values": [1, 3, 5, 8],
+          "highlight": {"swap": [0, 1], "sorted": [0, 1, 2, 3]},
+          "pointers": {"j": 0}
+        },
+        "vars": {"values": {"n": 4, "i": 2, "j": 0}}
+      }
+    }
+  ]
+}
