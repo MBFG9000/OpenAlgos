@@ -1,0 +1,290 @@
+{
+  "schemaVersion": "1.0",
+  "id": "all-types",
+  "title": "Fixture all-types",
+  "description": "Test fixture.",
+  "topic": "graphs",
+  "difficulty": "easy",
+  "locale": "en",
+  "authors": [
+    "OpenAlgos Team"
+  ],
+  "license": "CC-BY-4.0",
+  "code": {
+    "language": "python",
+    "lines": [
+      "x = 1",
+      "y = 2",
+      "z = 3"
+    ]
+  },
+  "roles": {
+    "current": {
+      "label": "Current",
+      "color": "yellow"
+    },
+    "done": {
+      "label": "Done",
+      "color": "green"
+    }
+  },
+  "structures": [
+    {
+      "id": "arr",
+      "type": "array",
+      "label": "arr"
+    },
+    {
+      "id": "vars",
+      "type": "variables",
+      "label": "Vars"
+    },
+    {
+      "id": "st",
+      "type": "stack",
+      "label": "Stack"
+    },
+    {
+      "id": "q",
+      "type": "queue",
+      "label": "Queue"
+    },
+    {
+      "id": "t",
+      "type": "tree",
+      "label": "Tree"
+    },
+    {
+      "id": "g",
+      "type": "graph",
+      "label": "Graph"
+    }
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "comment": "Start.",
+      "state": {
+        "arr": {
+          "values": [
+            3,
+            1,
+            2
+          ],
+          "highlight": {
+            "current": [
+              0,
+              1
+            ]
+          },
+          "pointers": {
+            "i": 0
+          }
+        },
+        "vars": {
+          "values": {
+            "i": 0,
+            "x": null
+          },
+          "highlight": {
+            "current": [
+              "i"
+            ]
+          }
+        },
+        "st": {
+          "values": [
+            "(",
+            "["
+          ],
+          "highlight": {
+            "current": [
+              1
+            ]
+          }
+        },
+        "q": {
+          "values": [],
+          "highlight": {}
+        },
+        "t": {
+          "root": 4,
+          "nodes": [
+            {
+              "id": 4,
+              "value": 4,
+              "left": 2,
+              "right": 6
+            },
+            {
+              "id": 2,
+              "value": 2,
+              "left": null,
+              "right": null
+            },
+            {
+              "id": 6,
+              "value": 6,
+              "left": null,
+              "right": null
+            }
+          ],
+          "highlight": {
+            "current": [
+              4
+            ]
+          },
+          "pointers": {
+            "cur": 4
+          }
+        },
+        "g": {
+          "directed": false,
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "x": 10,
+              "y": 50
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "x": 50,
+              "y": 10
+            },
+            {
+              "id": "C",
+              "label": "C",
+              "x": 90,
+              "y": 50
+            }
+          ],
+          "edges": [
+            {
+              "from": "A",
+              "to": "B",
+              "weight": 3
+            },
+            {
+              "from": "B",
+              "to": "C"
+            }
+          ],
+          "highlight": {
+            "done": [
+              "A",
+              "B-A"
+            ],
+            "current": [
+              "B"
+            ]
+          },
+          "pointers": {
+            "u": "B"
+          }
+        }
+      }
+    },
+    {
+      "line": 3,
+      "comment": "End.",
+      "state": {
+        "arr": {
+          "values": [
+            3,
+            1,
+            2
+          ],
+          "highlight": {
+            "current": [
+              0,
+              1
+            ]
+          },
+          "pointers": {
+            "i": 0
+          }
+        },
+        "vars": {
+          "values": {
+            "i": 0,
+            "x": null
+          },
+          "highlight": {
+            "current": [
+              "i"
+            ]
+          }
+        },
+        "st": {
+          "values": [
+            "(",
+            "["
+          ],
+          "highlight": {
+            "current": [
+              1
+            ]
+          }
+        },
+        "q": {
+          "values": [
+            "A"
+          ],
+          "highlight": {}
+        },
+        "t": {
+          "root": null,
+          "nodes": []
+        },
+        "g": {
+          "directed": false,
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "x": 10,
+              "y": 50
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "x": 50,
+              "y": 10
+            },
+            {
+              "id": "C",
+              "label": "C",
+              "x": 90,
+              "y": 50
+            }
+          ],
+          "edges": [
+            {
+              "from": "A",
+              "to": "B",
+              "weight": 3
+            },
+            {
+              "from": "B",
+              "to": "C"
+            }
+          ],
+          "highlight": {
+            "done": [
+              "A",
+              "B-A"
+            ],
+            "current": [
+              "B"
+            ]
+          },
+          "pointers": {
+            "u": "B"
+          }
+        }
+      }
+    }
+  ]
+}
