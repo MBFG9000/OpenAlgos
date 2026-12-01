@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bad-index",
+  "title": "Fixture bad-index",
+  "description": "Test fixture.",
+  "topic": "graphs",
+  "difficulty": "easy",
+  "locale": "en",
+  "authors": [
+    "OpenAlgos Team"
+  ],
+  "license": "CC-BY-4.0",
+  "code": {
+    "language": "python",
+    "lines": [
+      "x = 1",
+      "y = 2",
+      "z = 3"
+    ]
+  },
+  "roles": {
+    "current": {
+      "label": "Current",
+      "color": "yellow"
+    },
+    "done": {
+      "label": "Done",
+      "color": "green"
+    }
+  },
+  "structures": [
+    {
+      "id": "a",
+      "type": "array",
+      "label": "a"
+    }
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "comment": "Index out of range.",
+      "state": {
+        "a": {
+          "values": [
+            1,
+            2
+          ],
+          "pointers": {
+            "j": 5
+          }
+        }
+      }
+    }
+  ]
+}

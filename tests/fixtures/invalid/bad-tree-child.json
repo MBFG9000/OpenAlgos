@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bad-tree-child",
+  "title": "Fixture bad-tree-child",
+  "description": "Test fixture.",
+  "topic": "graphs",
+  "difficulty": "easy",
+  "locale": "en",
+  "authors": [
+    "OpenAlgos Team"
+  ],
+  "license": "CC-BY-4.0",
+  "code": {
+    "language": "python",
+    "lines": [
+      "x = 1",
+      "y = 2",
+      "z = 3"
+    ]
+  },
+  "roles": {
+    "current": {
+      "label": "Current",
+      "color": "yellow"
+    },
+    "done": {
+      "label": "Done",
+      "color": "green"
+    }
+  },
+  "structures": [
+    {
+      "id": "t",
+      "type": "tree",
+      "label": "T"
+    }
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "comment": "Missing child.",
+      "state": {
+        "t": {
+          "root": 4,
+          "nodes": [
+            {
+              "id": 4,
+              "value": 4,
+              "left": 2,
+              "right": 6
+            },
+            {
+              "id": 2,
+              "value": 2,
+              "left": 99,
+              "right": null
+            },
+            {
+              "id": 6,
+              "value": 6,
+              "left": null,
+              "right": null
+            }
+          ],
+          "highlight": {
+            "current": [
+              4
+            ]
+          },
+          "pointers": {
+            "cur": 4
+          }
+        }
+      }
+    }
+  ]
+}

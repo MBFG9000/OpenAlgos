@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MBFG9000/OpenAlgos/schema/lesson.schema.json",
+  "title": "OpenAlgos lesson",
+  "description": "Lesson format v1. The content of steps[].state is checked by scripts/validate.py, not by this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "description",
+    "topic",
+    "difficulty",
+    "locale",
+    "authors",
+    "license",
+    "code",
+    "roles",
+    "structures",
+    "steps"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "topic": {
+      "enum": ["sorting", "searching", "stack-queue", "trees", "graphs"]
+    },
+    "difficulty": {
+      "enum": ["easy", "medium", "hard"]
+    },
+    "locale": {
+      "enum": ["ru", "kk", "en"]
+    },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "license": {
+      "type": "string",
+      "const": "CC-BY-4.0"
+    },
+    "code": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["language", "lines"],
+      "properties": {
+        "language": { "type": "string", "minLength": 1 },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
+      "additionalProperties": { "$ref": "#/$defs/role" }
+    },
+    "structures": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/structure" }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/step" }
+    }
+  },
+  "$defs": {
+    "color": {
+      "enum": ["gray", "blue", "green", "yellow", "red", "purple"]
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "color"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "color": { "$ref": "#/$defs/color" }
+      }
+    },
+    "structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "label"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_-]*$" },
+        "type": { "enum": ["array", "variables", "stack", "queue", "tree", "graph"] },
+        "label": { "type": "string" }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["line", "comment", "state"],
+      "properties": {
+        "line": { "type": "integer", "minimum": 1 },
+        "comment": { "type": "string", "minLength": 1 },
+        "state": {
+          "type": "object",
+          "additionalProperties": { "type": "object" }
+        }
+      }
+    }
+  }
+}

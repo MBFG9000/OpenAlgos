@@ -8,8 +8,8 @@ is highlighted while arrays, stacks, queues, trees and graphs change on screen.
 Anyone can write a new lesson by adding a JSON file, so teachers and students can build and share
 their own courses without programming the interface.
 
-> **Status:** concept and design stage. This repository holds the project documentation and governance
-> files; the code is being built by the team in the next iterations.
+> **Status:** prototype in progress (v0.1). The lesson format, validator and backend API are ready;
+> the player is being built.
 
 ## Contents
 
@@ -17,7 +17,7 @@ their own courses without programming the interface.
 - [How It Works](#how-it-works)
 - [Lesson Format](#lesson-format)
 - [Architecture](#architecture)
-- [Getting Started](#getting-started)
+- [Quick Start](#quick-start)
 - [Privacy and Security](#privacy-and-security)
 - [Contributing](#contributing)
 - [Team](#team)
@@ -45,38 +45,43 @@ OpenAlgos supports the UN Sustainable Development Goals:
 
 ## Lesson Format
 
-A lesson is one JSON file. A shortened example:
+A lesson is one JSON file in [`lessons/`](lessons/). Every step stores the **full state** of every data
+structure (a snapshot), so the player can jump to any step instantly. A shortened example:
 
 ```json
 {
+  "schemaVersion": "1.0",
   "id": "bubble-sort",
-  "title": "Bubble Sort",
-  "language": "python",
+  "title": "Сортировка пузырьком",
+  "topic": "sorting",
+  "difficulty": "easy",
+  "locale": "ru",
   "license": "CC-BY-4.0",
-  "code": [
-    "for i in range(n - 1):",
-    "    for j in range(n - 1 - i):",
-    "        if a[j] > a[j + 1]:",
-    "            a[j], a[j + 1] = a[j + 1], a[j]"
-  ],
-  "structures": [
-    { "id": "a", "type": "array", "initial": [5, 3, 8, 1] }
-  ],
+  "code": { "language": "python", "lines": ["def bubble_sort(a):", "..."] },
+  "roles": { "compare": { "label": "Сравниваем", "color": "yellow" } },
+  "structures": [ { "id": "a", "type": "array", "label": "a" } ],
   "steps": [
-    { "line": 3, "highlight": { "a": [0, 1] }, "note": "Compare 5 and 3: wrong order." },
-    { "line": 4, "set": { "a": [3, 5, 8, 1] }, "note": "Swap them." }
+    {
+      "line": 5,
+      "comment": "Сравниваем a[0] = 5 и a[1] = 3",
+      "state": { "a": { "values": [5, 3, 8, 1], "highlight": { "compare": [0, 1] }, "pointers": { "j": 0 } } }
+    }
   ]
 }
 ```
 
 | Field | Meaning |
 | --- | --- |
-| `code` | The algorithm, one string per line |
-| `structures` | Data structures to draw: `array`, `stack`, `queue`, `tree`, `graph` |
-| `steps[].line` | Line of `code` to highlight (1-based) |
-| `steps[].set` | New value of a structure; it stays until the next `set` |
-| `steps[].highlight` | Elements to highlight on this step only |
-| `steps[].note` | Explanation shown to the learner |
+| `code.lines` | The algorithm, one string per line |
+| `roles` | Why an element is highlighted: role → label and palette color (`gray`, `blue`, `green`, `yellow`, `red`, `purple`) |
+| `structures` | What to draw: `array`, `variables`, `stack`, `queue`, `tree`, `graph` |
+| `steps[].line` | Line of code to highlight (1-based) |
+| `steps[].comment` | Explanation shown to the learner |
+| `steps[].state` | Snapshot of every structure: values, `highlight` (role → elements) and `pointers` (name → element) |
+
+- Full reference with an example for each of the 6 structure types: [docs/lesson-format.md](docs/lesson-format.md).
+- JSON Schema: [schema/lesson.schema.json](schema/lesson.schema.json).
+- Check your lesson: `python scripts/validate.py lessons/my-lesson.json`.
 
 Lessons are open data in an open format (JSON), so they can be exported, imported, edited in any text
 editor and reused by other tools.
@@ -94,17 +99,64 @@ There are no proprietary dependencies. OpenAlgos runs in any modern browser on W
 a Chromebook, and does not need a paid cloud service or an account. GitHub hosts the repository only for
 convenience; the project can be mirrored to GitLab, Codeberg or a school server without changes.
 
-## Getting Started
+## Quick Start
 
-The code is not published yet. The planned setup, which this section will document step by step, is:
+You need **Python 3.12** and Git. Clone the repository first:
 
 ```bash
 git clone https://github.com/MBFG9000/OpenAlgos.git
 cd OpenAlgos
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-# open http://localhost:8000 in a browser
 ```
+
+### Option 1: without the backend (fastest)
+
+The player is plain HTML/JS and lessons are static files, so any static server works:
+
+```bash
+python -m http.server 8000
+```
+
+Open <http://localhost:8000/player/>.
+
+### Option 2: with the backend (FastAPI)
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
+pip install -r backend/requirements.txt
+uvicorn backend.main:app --reload
+```
+
+Open <http://localhost:8000/player/> (the same address). The interactive API docs are at
+<http://localhost:8000/docs>.
+
+| Endpoint | Returns |
+| --- | --- |
+| `GET /api/health` | `{"status": "ok", "version": "0.1.0"}` |
+| `GET /api/lessons` | Lesson list: `id`, `title`, `description`, `topic`, `difficulty`, `locale` |
+| `GET /api/lessons/{id}` | One full lesson, or `404` |
+
+The player first asks `/api/lessons/{id}` and falls back to `/lessons/{id}.json`, so the same code works
+with the backend, without it, and on GitHub Pages.
+
+### Option 3: Docker
+
+```bash
+docker build -t openalgos .
+docker run -p 8000:8000 openalgos
+```
+
+Open <http://localhost:8000/player/>.
+
+### Checks and tests
+
+```bash
+python scripts/validate.py         # check every lesson in lessons/
+python scripts/build_index.py      # rebuild lessons/index.json after adding a lesson
+pytest                             # API and validator tests
+```
+
+CI runs the same three commands (`build_index.py --check` instead of rebuilding) on every pull request.
 
 ## Privacy and Security
 

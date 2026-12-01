@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bad-graph-pointer",
+  "title": "Fixture bad-graph-pointer",
+  "description": "Test fixture.",
+  "topic": "graphs",
+  "difficulty": "easy",
+  "locale": "en",
+  "authors": [
+    "OpenAlgos Team"
+  ],
+  "license": "CC-BY-4.0",
+  "code": {
+    "language": "python",
+    "lines": [
+      "x = 1",
+      "y = 2",
+      "z = 3"
+    ]
+  },
+  "roles": {
+    "current": {
+      "label": "Current",
+      "color": "yellow"
+    },
+    "done": {
+      "label": "Done",
+      "color": "green"
+    }
+  },
+  "structures": [
+    {
+      "id": "g",
+      "type": "graph",
+      "label": "G"
+    }
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "comment": "ok",
+      "state": {
+        "g": {
+          "directed": false,
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "x": 10,
+              "y": 50
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "x": 50,
+              "y": 10
+            },
+            {
+              "id": "C",
+              "label": "C",
+              "x": 90,
+              "y": 50
+            }
+          ],
+          "edges": [
+            {
+              "from": "A",
+              "to": "B",
+              "weight": 3
+            },
+            {
+              "from": "B",
+              "to": "C"
+            }
+          ],
+          "highlight": {
+            "done": [
+              "A",
+              "B-A"
+            ],
+            "current": [
+              "B"
+            ]
+          },
+          "pointers": {
+            "u": "B"
+          }
+        }
+      }
+    },
+    {
+      "line": 2,
+      "comment": "Pointer to Z.",
+      "state": {
+        "g": {
+          "directed": false,
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "x": 10,
+              "y": 50
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "x": 50,
+              "y": 10
+            },
+            {
+              "id": "C",
+              "label": "C",
+              "x": 90,
+              "y": 50
+            }
+          ],
+          "edges": [
+            {
+              "from": "A",
+              "to": "B",
+              "weight": 3
+            },
+            {
+              "from": "B",
+              "to": "C"
+            }
+          ],
+          "highlight": {
+            "done": [
+              "A",
+              "B-A"
+            ],
+            "current": [
+              "B"
+            ]
+          },
+          "pointers": {
+            "u": "Z"
+          }
+        }
+      }
+    }
+  ]
+}

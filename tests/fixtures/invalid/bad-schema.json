@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bad-schema",
+  "title": "Fixture bad-schema",
+  "description": "Test fixture.",
+  "topic": "cooking",
+  "difficulty": "easy",
+  "locale": "en",
+  "authors": [
+    "OpenAlgos Team"
+  ],
+  "license": "CC-BY-4.0",
+  "code": {
+    "language": "python",
+    "lines": [
+      "x = 1",
+      "y = 2",
+      "z = 3"
+    ]
+  },
+  "roles": {
+    "current": {
+      "label": "Current",
+      "color": "yellow"
+    },
+    "done": {
+      "label": "Done",
+      "color": "green"
+    }
+  },
+  "structures": [
+    {
+      "id": "a",
+      "type": "array",
+      "label": "a"
+    }
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "comment": "Bad topic.",
+      "state": {
+        "a": {
+          "values": [
+            1,
+            2
+          ]
+        }
+      }
+    }
+  ]
+}
