@@ -1,0 +1,77 @@
+# Publishes the player on GitHub Pages after every push to main:
+#   https://<owner>.github.io/<repo>/player/
+#
+# The site is static: player/ and lessons/. Without /api the player reads lessons/{id}.json,
+# so it works exactly as with `python -m http.server`. The FastAPI backend is not deployed:
+# Pages only serves files, and the player does not need the backend.
+#
+# One-time setup by a repository admin: Settings → Pages → Build and deployment → Source: GitHub Actions.
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; a newer push waits instead of cancelling a deployment in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r backend/requirements.txt
+
+      # Never publish a broken lesson or a stale catalog.
+      - run: python scripts/validate.py
+      - run: python scripts/build_index.py --check
+
+      - name: Assemble player and lessons
+        run: |
+          mkdir _site
+          cp -r player lessons _site/
+          rm -rf _site/player/dev
+          cat > _site/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="ru">
+          <head>
+            <meta charset="utf-8">
+            <title>OpenAlgos</title>
+            <meta http-equiv="refresh" content="0; url=player/">
+            <link rel="canonical" href="player/">
+          </head>
+          <body>
+            <p><a href="player/">Открыть каталог уроков OpenAlgos</a></p>
+          </body>
+          </html>
+          HTML
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}player/
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
