@@ -163,3 +163,40 @@
   font-family: var(--oa-font);
   font-size: 12px;
 }
+/* --- Дерево --- */
+
+.renderer-tree {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tree-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.tree-edge {
+  stroke: var(--oa-border);
+  stroke-width: 2;
+}
+
+.tree-node {
+  fill: var(--role-color, var(--oa-surface));
+  stroke: var(--oa-border);
+  stroke-width: 1.5;
+}
+
+.tree-value {
+  fill: var(--oa-text);
+  font-family: var(--oa-mono);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tree-pointer {
+  fill: var(--oa-accent);
+  font-family: var(--oa-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
