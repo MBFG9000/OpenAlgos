@@ -106,6 +106,31 @@ its own roles; the player builds the legend from them.
 - `color` is one of the shared palette: `gray`, `blue`, `green`, `yellow`, `red`, `purple`.
   The exact shades (light and dark theme, contrast-checked) live in `player/css/theme.css`, so a lesson
   never contains hex codes.
+- **Order matters.** The legend lists roles in the order they are declared, and that order is also the
+  priority when one element has several roles on the same step (see below).
+
+### When roles overlap
+
+An element may appear under several roles on one step, for example a cell that is being swapped and is
+already in its final place. Then:
+
+- The element is painted with the color of the role that comes **first** in `roles`. Declare the most
+  important or most short-lived role first (`swap`, `current`), and the background ones last
+  (`sorted`, `visited`, `dropped`).
+- A renderer may also show the other roles in a secondary way (outline, small marker), but the fill
+  color always follows this rule, so every renderer draws the same lesson the same way.
+- The validator allows overlaps. Still, one role per element is easier to read: prefer it when the
+  algorithm allows.
+
+```json
+"roles": {
+  "swap":   { "label": "Меняем",   "color": "red" },
+  "sorted": { "label": "На месте", "color": "green" }
+}
+```
+
+With these roles, `"highlight": { "swap": [0, 1], "sorted": [0, 1, 2, 3] }` paints cells 0 and 1 red
+and cells 2 and 3 green.
 
 ## Structures and steps
 
@@ -127,7 +152,8 @@ its own roles; the player builds the legend from them.
 Every structure state may also have two optional fields:
 
 - `highlight`: role → list of element keys. `{ "compare": [0, 1] }` paints elements 0 and 1 with the
-  color of role `compare`. An element may appear under several roles.
+  color of role `compare`. An element may appear under several roles: then the role declared first in
+  `roles` decides the color (see [When roles overlap](#when-roles-overlap)).
 - `pointers`: pointer name → element key. `{ "i": 0, "j": 3 }` draws labeled arrows `i` and `j`.
 
 What an *element key* is depends on the type:
