@@ -1,0 +1,76 @@
+/*
+ * OpenAlgos: палитра ролей и стили рендереров (роль 3).
+ *
+ * Загружается после layout.css и перекрывает его нейтральные значения.
+ * Каждая роль — класс, задающий --role-color; и легенда в сцене, и рендереры
+ * берут цвет только оттуда, как описано в шапке layout.css.
+ *
+ * Задача 3.2: светлая палитра и стили массива.
+ * Задача 3.7: тёмная тема, контраст не ниже 4.5:1, различимость без цвета.
+ */
+
+:root {
+  --role-gray: #e8eaed;
+  --role-blue: #cfe3fb;
+  --role-green: #cdebd5;
+  --role-yellow: #fbe8a6;
+  --role-red: #fbd5d0;
+  --role-purple: #e4d8f7;
+}
+
+.role-gray { --role-color: var(--role-gray); }
+.role-blue { --role-color: var(--role-blue); }
+.role-green { --role-color: var(--role-green); }
+.role-yellow { --role-color: var(--role-yellow); }
+.role-red { --role-color: var(--role-red); }
+.role-purple { --role-color: var(--role-purple); }
+
+/* --- Массив --- */
+
+.renderer-array {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.array-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.array-cell {
+  fill: var(--role-color, var(--oa-surface));
+  stroke: var(--oa-border);
+  stroke-width: 1.5;
+}
+
+.array-value {
+  fill: var(--oa-text);
+  font-family: var(--oa-mono);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.array-index {
+  fill: var(--oa-muted);
+  font-family: var(--oa-font);
+  font-size: 12px;
+}
+
+.array-pointer {
+  fill: var(--oa-accent);
+  font-family: var(--oa-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.array-arrow {
+  fill: var(--oa-accent);
+}
+
+.renderer-empty {
+  margin: 0;
+  padding: 0.75rem;
+  color: var(--oa-muted);
+  font-style: italic;
+}
