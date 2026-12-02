@@ -4,7 +4,7 @@
 // Добавил новый тип структуры — добавь сюда строку, и он появится в плеере.
 
 import "./array.js";
-// import "./variables.js";
+import "./variables.js";
 // import "./stack.js";
 // import "./queue.js";
 // import "./tree.js";
