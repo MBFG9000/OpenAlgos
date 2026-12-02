@@ -5,7 +5,7 @@
 
 import "./array.js";
 import "./variables.js";
-// import "./stack.js";
-// import "./queue.js";
+import "./stack.js";
+import "./queue.js";
 // import "./tree.js";
 // import "./graph.js";
