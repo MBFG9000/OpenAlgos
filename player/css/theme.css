@@ -127,3 +127,39 @@
     outline: 2px solid var(--oa-accent);
   }
 }
+/* --- Стек и очередь --- */
+
+.renderer-stack,
+.renderer-queue {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.stack-svg,
+.queue-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.stack-cell,
+.queue-cell {
+  fill: var(--role-color, var(--oa-surface));
+  stroke: var(--oa-border);
+  stroke-width: 1.5;
+}
+
+.stack-value,
+.queue-value {
+  fill: var(--oa-text);
+  font-family: var(--oa-mono);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.stack-label,
+.queue-label {
+  fill: var(--oa-muted);
+  font-family: var(--oa-font);
+  font-size: 12px;
+}
