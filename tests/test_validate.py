@@ -80,3 +80,35 @@ def test_index_check_catches_missing_lesson(tmp_path):
     entries = build_index.build_index(tmp_path)
     assert [e["id"] for e in entries] == ["all-types"]
     assert set(entries[0]) == {"id", "title", "description", "topic", "difficulty", "locale"}
+
+
+def test_help_prints_usage(capsys):
+    with pytest.raises(SystemExit) as exit_info:
+        validate.main(["--help"])
+    assert exit_info.value.code == 0
+    assert "usage:" in capsys.readouterr().out
+
+
+def test_missing_file_is_reported_without_traceback(capsys):
+    assert validate.main(["lessons/nope.json"]) == 1
+    out = capsys.readouterr().out
+    assert out.startswith("nope.json: файл не найден")  # only the name, as in other errors
+
+
+def test_directory_is_not_a_lesson(tmp_path):
+    assert validate.validate_file(tmp_path) == [f"{tmp_path.name}: это не файл"]
+
+
+def test_non_utf8_file_is_reported(tmp_path, schema):
+    bad = tmp_path / "utf16.json"
+    bad.write_bytes(b"\xff\xfe{}")
+    assert validate.validate_file(bad, schema) == ["utf16.json: файл не в кодировке UTF-8"]
+
+
+def test_utf8_with_bom_is_accepted(tmp_path, schema):
+    # Notepad and PowerShell on Windows save UTF-8 with a BOM; such a lesson is still valid
+    source = FIXTURES / "valid" / "all-types.json"
+    with_bom = tmp_path / "all-types.json"
+    with_bom.write_bytes(b"\xef\xbb\xbf" + source.read_bytes())
+    assert validate.validate_file(with_bom, schema) == []
+    assert [e["id"] for e in build_index.build_index(tmp_path)] == ["all-types"]

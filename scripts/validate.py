@@ -3,6 +3,7 @@
 Usage:
     python scripts/validate.py                 # every lessons/*.json
     python scripts/validate.py path/to/a.json  # only the given files
+    python scripts/validate.py --help          # usage
 
 Prints one line per problem, e.g.
     bfs.json, шаг 12: pointers.u = "Z", такого узла нет
@@ -11,6 +12,7 @@ and exits with code 1 if anything is wrong.
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -297,9 +299,15 @@ def validate_lesson(lesson, filename: str, validator: Draft202012Validator | Non
 
 
 def validate_file(path: Path, validator: Draft202012Validator | None = None) -> list[str]:
+    if not path.exists():
+        return [f"{path.name}: файл не найден"]
+    if not path.is_file():
+        return [f"{path.name}: это не файл"]
     try:
-        with path.open(encoding="utf-8") as f:
+        with path.open(encoding="utf-8-sig") as f:
             lesson = json.load(f)
+    except UnicodeDecodeError:
+        return [f"{path.name}: файл не в кодировке UTF-8"]
     except json.JSONDecodeError as e:
         return [f"{path.name}: некорректный JSON (строка {e.lineno}, столбец {e.colno}): {e.msg}"]
     return [f"{path.name}, {e}" if e.startswith("шаг ") else f"{path.name}: {e}"
@@ -310,10 +318,23 @@ def lesson_files() -> list[Path]:
     return sorted(p for p in LESSONS_DIR.glob("*.json") if p.name != "index.json")
 
 
+def parse_args(argv: list[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        prog="python scripts/validate.py",
+        description="Проверяет уроки OpenAlgos: схему lesson.schema.json и смысловые правила "
+                    "(строки кода, роли, индексы, узлы дерева и графа).",
+        epilog="Без аргументов проверяются все lessons/*.json. Код выхода 1, если есть ошибки.",
+    )
+    parser.add_argument("paths", nargs="*", type=Path, metavar="файл.json",
+                        help="какие уроки проверить (по умолчанию все из lessons/)")
+    return parser.parse_args(argv)
+
+
 def main(argv: list[str]) -> int:
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
-    paths = [Path(a) for a in argv] or lesson_files()
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    paths = parse_args(argv).paths or lesson_files()
     if not paths:
         print("Уроков не найдено")
         return 1
