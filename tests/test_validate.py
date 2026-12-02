@@ -97,3 +97,9 @@ def test_missing_file_is_reported_without_traceback(capsys):
 
 def test_directory_is_not_a_lesson(tmp_path):
     assert validate.validate_file(tmp_path) == [f"{tmp_path.name}: это не файл"]
+
+
+def test_non_utf8_file_is_reported(tmp_path, schema):
+    bad = tmp_path / "utf16.json"
+    bad.write_bytes(b"\xff\xfe{}")
+    assert validate.validate_file(bad, schema) == ["utf16.json: файл не в кодировке UTF-8"]
