@@ -300,9 +300,9 @@ def validate_lesson(lesson, filename: str, validator: Draft202012Validator | Non
 
 def validate_file(path: Path, validator: Draft202012Validator | None = None) -> list[str]:
     if not path.exists():
-        return [f"{path}: файл не найден"]
+        return [f"{path.name}: файл не найден"]
     if not path.is_file():
-        return [f"{path}: это не файл"]
+        return [f"{path.name}: это не файл"]
     try:
         with path.open(encoding="utf-8") as f:
             lesson = json.load(f)

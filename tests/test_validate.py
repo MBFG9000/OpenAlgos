@@ -90,9 +90,10 @@ def test_help_prints_usage(capsys):
 
 
 def test_missing_file_is_reported_without_traceback(capsys):
-    assert validate.main(["nope.json"]) == 1
-    assert "nope.json: файл не найден" in capsys.readouterr().out
+    assert validate.main(["lessons/nope.json"]) == 1
+    out = capsys.readouterr().out
+    assert out.startswith("nope.json: файл не найден")  # only the name, as in other errors
 
 
 def test_directory_is_not_a_lesson(tmp_path):
-    assert validate.validate_file(tmp_path) == [f"{tmp_path}: это не файл"]
+    assert validate.validate_file(tmp_path) == [f"{tmp_path.name}: это не файл"]
