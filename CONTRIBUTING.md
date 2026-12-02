@@ -39,6 +39,89 @@ titled **"Report a lesson: <lesson id>"**, and a maintainer will review it and f
 - JavaScript: use modern ES modules and no frameworks without discussing them in an issue first.
 - Add or update tests for every change in behaviour.
 
+## Adding a Structure Type
+
+The player draws every step through the renderer layer in `player/js/renderers/`.
+One renderer owns exactly one structure type (`array`, `variables`, `stack`,
+`queue`, `tree`, `graph`) and knows nothing about lessons, the timeline or the
+player itself. Adding a new type means adding one file and one line.
+
+### 1. Write the renderer
+
+Create `player/js/renderers/<type>.js`:
+
+```js
+import { register } from "./registry.js";
+import { root, box, text } from "./svg.js";
+
+register("<type>", {
+  create(host, def, ctx) {
+    const wrap = document.createElement("div");
+    wrap.className = "renderer-<type>";
+    host.replaceChildren(wrap);
+
+    return {
+      update(state, prevState) {
+        wrap.replaceChildren(draw(state, ctx));
+      },
+      destroy() {
+        host.replaceChildren();
+      },
+    };
+  },
+});
+```
+
+- `host` — the element to draw into. Always use `replaceChildren`, never `innerHTML`.
+- `def` — this instance's entry from the lesson's `structures[]`.
+- `ctx` — `{ roleClass(role), roles }`. `ctx.roleClass("compare")` returns the CSS
+  class that carries the role colour; `ctx.roles` lists the roles in the order the
+  lesson declares them, which is the priority order when two roles mark the same
+  element.
+- `create` runs once, when the structure appears. `update` runs on every step and
+  receives the previous state, so you can highlight what changed.
+- Handle the empty state (`values: []`, no nodes): print a short placeholder
+  instead of an empty frame.
+
+Build the picture with the helpers in `svg.js` (`root`, `el`, `box`, `line`,
+`circle`, `text`). `root(width, height)` sets a `viewBox`, so the drawing scales
+with its container.
+
+### 2. Register it
+
+Add one line to `player/js/renderers/index.js`:
+
+```js
+import "./<type>.js";
+```
+
+Order does not matter. `registry.js` rejects a duplicate type with a console error
+instead of overwriting the renderer that is already there.
+
+### 3. Style it
+
+Add the CSS to `player/css/theme.css` beside the other renderers, and add the
+dark-theme values to the `@media (prefers-color-scheme: dark)` block at the end of
+that file. Take every state colour from `var(--role-color)` — never hard-code a
+colour in JavaScript.
+
+### 4. Test it
+
+Serve the repository (`python3 -m http.server 8000`) and open
+`player/dev/renderers.html`. Choose your type from the dropdown, paste a step state
+as JSON and press the draw button. The page lists every registered type, so if
+yours is missing from that list, step 2 was skipped.
+
+### Rules
+
+- **Layer boundaries:** `renderers/` must not import from `core/` or `views/`.
+  Only `main.js` wires the layers together.
+- **Colour is never the only cue.** Put a letter, a label or a shape next to every
+  highlighted element, so the state stays readable in greyscale and for colour-blind
+  readers (WCAG 2.1, success criterion 1.4.1 "Use of Colour").
+- **Respect `prefers-reduced-motion`.** Any animation needs a no-motion fallback in
+  the same stylesheet.
+
 ## Licensing of Contributions
 
 OpenAlgos uses two licenses (see [README: License](README.md#license)):
