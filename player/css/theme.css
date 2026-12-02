@@ -18,12 +18,14 @@
   --role-purple: #e4d8f7;
 }
 
-.role-gray { --role-color: var(--role-gray); }
-.role-blue { --role-color: var(--role-blue); }
-.role-green { --role-color: var(--role-green); }
-.role-yellow { --role-color: var(--role-yellow); }
-.role-red { --role-color: var(--role-red); }
-.role-purple { --role-color: var(--role-purple); }
+/* Класс роли задаёт и цвет, и толщину обводки: роль должна быть различима
+   не только цветом — это требование WCAG 1.4.1 «Use of Colour». */
+.role-gray { --role-color: var(--role-gray); --role-mark: 3; }
+.role-blue { --role-color: var(--role-blue); --role-mark: 3; }
+.role-green { --role-color: var(--role-green); --role-mark: 3; }
+.role-yellow { --role-color: var(--role-yellow); --role-mark: 3; }
+.role-red { --role-color: var(--role-red); --role-mark: 3; }
+.role-purple { --role-color: var(--role-purple); --role-mark: 3; }
 
 /* --- Массив --- */
 
@@ -251,4 +253,45 @@
   font-family: var(--oa-mono);
   font-size: 12px;
   font-weight: 700;
+}
+/* --- Роль различима не только цветом --- */
+
+/* Блок идёт последним, поэтому перекрывает stroke-width в правилах выше.
+   Невыделенная фигура остаётся с обводкой 1.5, выделенная получает 3. */
+.array-cell,
+.stack-cell,
+.queue-cell,
+.tree-node,
+.graph-node {
+  stroke-width: var(--role-mark, 1.5);
+}
+
+/* --- Тёмная тема --- */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* нейтральные цвета из layout.css */
+    --oa-bg: #0d1117;
+    --oa-surface: #161b22;
+    --oa-text: #e6edf3;
+    --oa-muted: #9aa4b2;
+    --oa-border: #3d444d;
+    --oa-accent: #58a6ff;
+    --oa-accent-text: #0d1117;
+    --oa-focus: #58a6ff;
+    --oa-danger: #f85149;
+    --oa-code-bg: #161b22;
+    --oa-line-current-bg: #3a2f00;
+    --oa-line-current-mark: #e3b341;
+    --oa-overlay: rgb(13 17 23 / 0.9);
+
+    /* палитра ролей: те же шесть оттенков, но затемнённые,
+       чтобы светлый текст поверх них оставался читаемым */
+    --role-gray: #39404a;
+    --role-blue: #1f3b5e;
+    --role-green: #1d4430;
+    --role-yellow: #54430f;
+    --role-red: #5a2421;
+    --role-purple: #3d2a5e;
+  }
 }
