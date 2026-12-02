@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAlgos: уроки по алгоритмам</title>
+  <meta name="description" content="Бесплатные открытые уроки по алгоритмам и структурам данных: код, визуализация и объяснение каждого шага.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b5cad'/%3E%3Cpath d='M7 21h4v5H7zM14 14h4v12h-4zM21 7h4v19h-4z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <script type="module" src="js/catalog.js"></script>
+</head>
+<body class="page-catalog">
+  <header class="topbar">
+    <div class="topbar-text">
+      <h1 class="topbar-title">OpenAlgos</h1>
+      <p class="topbar-meta">Алгоритмы по шагам: код, структуры данных и объяснение на одном экране</p>
+    </div>
+    <div class="topbar-actions">
+      <button id="open-file" class="btn" type="button">Открыть свой урок</button>
+      <input id="file-input" type="file" accept=".json,application/json" hidden>
+      <a class="btn" href="https://github.com/MBFG9000/OpenAlgos">Репозиторий на GitHub</a>
+    </div>
+  </header>
+
+  <div id="notice" class="notice" role="status" hidden></div>
+
+  <main class="catalog">
+    <form id="filters" class="filters" aria-label="Фильтры уроков">
+      <label class="filter">
+        <span>Тема</span>
+        <select id="filter-topic" name="topic"><option value="">Все темы</option></select>
+      </label>
+      <label class="filter">
+        <span>Сложность</span>
+        <select id="filter-difficulty" name="difficulty"><option value="">Любая</option></select>
+      </label>
+      <label class="filter">
+        <span>Язык</span>
+        <select id="filter-locale" name="locale"><option value="">Все языки</option></select>
+      </label>
+      <p id="catalog-count" class="filter-count" aria-live="polite"></p>
+    </form>
+
+    <p id="catalog-status" class="catalog-status">Загрузка уроков…</p>
+    <ul id="cards" class="cards"></ul>
+  </main>
+
+  <footer class="footer">
+    <p>Код распространяется по лицензии MIT, уроки — по CC BY 4.0.
+      Прогресс хранится только в вашем браузере.</p>
+  </footer>
+
+  <div id="drop-overlay" class="drop-overlay" hidden>
+    <p>Отпустите файл, чтобы открыть урок</p>
+  </div>
+</body>
+</html>
