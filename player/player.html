@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Урок · OpenAlgos</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b5cad'/%3E%3Cpath d='M7 21h4v5H7zM14 14h4v12h-4zM21 7h4v19h-4z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="page-player">
+  <a class="skip-link" href="#comment">Перейти к объяснению шага</a>
+
+  <header class="topbar">
+    <a class="topbar-back" href="./">← Каталог</a>
+    <div class="topbar-text">
+      <h1 id="lesson-title" class="topbar-title">Загрузка урока…</h1>
+      <p id="lesson-meta" class="topbar-meta"></p>
+    </div>
+    <div class="topbar-actions">
+      <button id="open-file" class="btn" type="button">Открыть свой урок</button>
+      <input id="file-input" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <div id="notice" class="notice" role="status" hidden></div>
+
+  <main id="player" class="player" hidden>
+    <section class="panel scene-panel" aria-labelledby="scene-heading">
+      <h2 id="scene-heading" class="visually-hidden">Структуры данных</h2>
+      <ul id="legend" class="legend" aria-label="Легенда цветов"></ul>
+      <div id="scene" class="scene"></div>
+    </section>
+
+    <section class="panel code-panel" aria-labelledby="code-heading">
+      <div class="panel-head">
+        <h2 id="code-heading" class="panel-title">Код</h2>
+        <span id="code-language" class="panel-tag"></span>
+      </div>
+      <div id="code" class="code"></div>
+    </section>
+
+    <section class="panel bottom-panel" aria-label="Объяснение и управление">
+      <p id="comment" class="comment" aria-live="polite" tabindex="-1"></p>
+      <div id="controls" class="controls"></div>
+    </section>
+  </main>
+
+  <section id="error" class="error-screen" role="alert" hidden>
+    <h2 id="error-title" class="error-title"></h2>
+    <p id="error-text" class="error-text"></p>
+    <p class="error-actions">
+      <a class="btn btn-primary" href="./">Открыть каталог уроков</a>
+      <button id="error-open-file" class="btn" type="button">Открыть свой урок</button>
+    </p>
+  </section>
+
+  <div id="drop-overlay" class="drop-overlay" hidden>
+    <p>Отпустите файл, чтобы открыть урок</p>
+  </div>
+
+  <noscript>
+    <p class="error-screen">Плееру нужен JavaScript. Включите его в настройках браузера.</p>
+  </noscript>
+</body>
+</html>

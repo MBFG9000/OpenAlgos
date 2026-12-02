@@ -8,8 +8,8 @@ is highlighted while arrays, stacks, queues, trees and graphs change on screen.
 Anyone can write a new lesson by adding a JSON file, so teachers and students can build and share
 their own courses without programming the interface.
 
-> **Status:** prototype in progress (v0.1). The lesson format, validator and backend API are ready;
-> the player is being built.
+> **Status:** prototype in progress (v0.1). The lesson format, validator, backend API, lesson catalog and
+> player are ready; the structure renderers (array, stack, tree, graph…) are being built.
 
 ## Contents
 
@@ -18,10 +18,12 @@ their own courses without programming the interface.
 - [Lesson Format](#lesson-format)
 - [Architecture](#architecture)
 - [Quick Start](#quick-start)
+- [Using the Player](#using-the-player)
 - [Privacy and Security](#privacy-and-security)
 - [Contributing](#contributing)
 - [Team](#team)
 - [License](#license)
+- [Roadmap](#roadmap)
 
 ## Mission
 
@@ -158,6 +160,60 @@ pytest                             # API and validator tests
 
 CI runs the same three commands (`build_index.py --check` instead of rebuilding) on every pull request.
 
+## Using the Player
+
+### Catalog
+
+<http://localhost:8000/player/> opens the lesson catalog. Filter lessons by topic, difficulty and language,
+then click a card to open the lesson. A card shows the step you stopped on last time.
+
+![Lesson catalog](docs/screenshots/catalog.png)
+
+### Player
+
+The player shows the data structures on the left, the code on the right with the current line highlighted,
+and an explanation of the step below. On a phone the code moves under the structures, and the explanation
+and buttons stay at the bottom of the screen.
+
+| Key | Action |
+| --- | --- |
+| `→` / `←` | Next / previous step |
+| `Space` | Play / pause |
+| `Home` / `End` | First / last step |
+
+The buttons do the same, and the slider jumps to any step. Playback runs at 0.5×, 1× or 2× and stops on the
+last step. Shortcuts are off while you type in a field. When a button has keyboard focus, `Space` presses
+that button, as usual in the browser.
+
+### Progress and links to a step
+
+- The player remembers the last step of every lesson **in your browser only** (`localStorage`). When you
+  come back, it offers **Continue from step N** or **Start over**.
+- `player.html?lesson=bfs&step=12` opens a lesson directly on step 12. **Link to this step** copies such
+  a link, so a teacher can point students to the exact moment.
+
+![Offer to continue a lesson](docs/screenshots/player-resume.png)
+
+### Open your own lesson
+
+Press **Open your own lesson** (in the catalog or the player) and pick a `.json` file, or drag the file
+onto the page. The file is not uploaded anywhere: it stays in your browser, so a teacher can check a new
+lesson before opening a pull request. If the file is not a valid lesson, the player says what is wrong
+instead of showing a blank page:
+
+| Message | Meaning |
+| --- | --- |
+| Lesson not found (*Урок не найден*) | No lesson with this `id` in `lessons/` |
+| This is not an OpenAlgos lesson file (*Это не файл урока OpenAlgos*) | Not JSON, or required fields are missing; the details name the field |
+| The lesson needs a newer player (*Урок сделан для более новой версии плеера*) | `schemaVersion` has a major version above 1 |
+
+![Error for a broken file](docs/screenshots/player-error.png)
+
+For a full check of a lesson, run `python scripts/validate.py my-lesson.json`.
+
+> Without the backend, the browser console shows one `404` for `/api/lessons/...` when a lesson opens.
+> This is expected: the player then reads `lessons/{id}.json` instead.
+
 ## Privacy and Security
 
 - OpenAlgos collects **no personal data**: no accounts, no analytics, no third-party trackers.
@@ -192,3 +248,17 @@ OpenAlgos is owned and maintained by the **OpenAlgos student team**. The team ha
 
 By contributing, you agree that your code is licensed under MIT and your lessons under CC BY 4.0
 (see [CONTRIBUTING.md](CONTRIBUTING.md#licensing-of-contributions)).
+
+## Roadmap
+
+Ideas for after v0.1, roughly in order:
+
+- **Steps as patches.** Store each step as a [JSON Patch](https://jsonpatch.com/) against the previous one
+  instead of a full snapshot, so long lessons stay small. The player would rebuild snapshots on load.
+- **Animated transitions.** Move cells, nodes and pointers smoothly between steps instead of redrawing.
+- **New structure types:** matrix, hash table and call stack, each as one renderer plugin.
+- **Code in several languages.** The same lesson with Python, C++ and Java tabs, each with its own line numbers.
+- **Community forum** as a separate service where learners discuss lessons and authors propose new ones.
+  A forum needs user accounts, moderation and a privacy policy. OpenAlgos has none of these today, and our
+  privacy and content-safety commitments rely on that, so the forum must be a separate service with its
+  own policies and must not add accounts or tracking to the player.

@@ -1,0 +1,694 @@
+/*
+ * OpenAlgos: page layout for the catalog (index.html) and the player (player.html).
+ *
+ * This file owns layout only: grid, spacing, sizes, typography.
+ * Colors come from CSS variables. The neutral values below are defaults so the pages are
+ * readable on their own; css/theme.css (role 3) loads after this file and overrides them,
+ * adds the dark theme and defines the role palette:
+ *
+ *   .role-yellow { --role-color: …; }   (one class per palette color)
+ *
+ * The legend swatches below use var(--role-color), so they follow theme.css automatically.
+ */
+
+:root {
+  --oa-bg: #f6f7f9;
+  --oa-surface: #ffffff;
+  --oa-text: #1b1f24;
+  --oa-muted: #57606a;
+  --oa-border: #d0d7de;
+  --oa-accent: #0b5cad;
+  --oa-accent-text: #ffffff;
+  --oa-focus: #0b5cad;
+  --oa-danger: #b3261e;
+  --oa-code-bg: #ffffff;
+  --oa-line-current-bg: #fff3c4;
+  --oa-line-current-mark: #8a5a00;
+  --oa-overlay: rgb(11 92 173 / 0.88);
+
+  --oa-radius: 8px;
+  --oa-gap: 1rem;
+  --oa-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --oa-mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+  --oa-topbar-height: 4.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--oa-bg);
+  color: var(--oa-text);
+  font-family: var(--oa-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+a {
+  color: var(--oa-accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--oa-focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  z-index: 20;
+  padding: 0.5rem 0.75rem;
+  background: var(--oa-surface);
+  border: 1px solid var(--oa-border);
+  border-radius: var(--oa-radius);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--oa-border);
+  border-radius: var(--oa-radius);
+  background: var(--oa-surface);
+  color: var(--oa-text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--oa-muted);
+}
+
+.btn-primary {
+  background: var(--oa-accent);
+  border-color: var(--oa-accent);
+  color: var(--oa-accent-text);
+}
+
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ---------- Top bar (both pages) ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--oa-gap);
+  min-height: var(--oa-topbar-height);
+  padding: 0.6rem var(--oa-gap);
+  background: var(--oa-surface);
+  border-bottom: 1px solid var(--oa-border);
+}
+
+.topbar-back {
+  flex: none;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.topbar-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar-title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.topbar-meta {
+  margin: 0;
+  color: var(--oa-muted);
+  font-size: 0.875rem;
+}
+
+.topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------- Notice bar (resume prompt, errors on top of an open lesson) ---------- */
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  max-width: 1400px;
+  margin: var(--oa-gap) auto 0;
+  padding: 0.6rem var(--oa-gap);
+  background: var(--oa-surface);
+  border: 1px solid var(--oa-border);
+  border-left: 4px solid var(--oa-accent);
+  border-radius: var(--oa-radius);
+}
+
+.notice.is-error {
+  border-left-color: var(--oa-danger);
+}
+
+.notice p {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+
+.notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------- Player: scene left, code right, comment and controls below ---------- */
+
+.player {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-areas:
+    "scene  code"
+    "bottom bottom";
+  gap: var(--oa-gap);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--oa-gap);
+}
+
+.panel {
+  min-width: 0;
+  background: var(--oa-surface);
+  border: 1px solid var(--oa-border);
+  border-radius: var(--oa-radius);
+}
+
+.scene-panel {
+  grid-area: scene;
+  padding: var(--oa-gap);
+}
+
+.code-panel {
+  grid-area: code;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.bottom-panel {
+  grid-area: bottom;
+  padding: 0.75rem var(--oa-gap);
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem var(--oa-gap);
+  border-bottom: 1px solid var(--oa-border);
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.panel-tag {
+  color: var(--oa-muted);
+  font-size: 0.8rem;
+  font-family: var(--oa-mono);
+}
+
+/* Legend: one item per lesson role */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0 0 var(--oa-gap);
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.legend:empty {
+  display: none;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-swatch {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--oa-text);
+  border-radius: 3px;
+  background: var(--role-color, var(--oa-muted));
+}
+
+/* Scene: structures stacked top to bottom; each renderer owns its .structure-body */
+
+.scene {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.structure {
+  min-width: 0;
+}
+
+.structure-label {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  font-family: var(--oa-mono);
+}
+
+.structure-body {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.structure-error {
+  margin: 0.4rem 0 0;
+  color: var(--oa-danger);
+  font-size: 0.875rem;
+}
+
+/* Shown when a structure type has no renderer yet (or the renderer failed) */
+
+.plaque {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px dashed var(--oa-muted);
+  border-radius: var(--oa-radius);
+  color: var(--oa-muted);
+}
+
+.raw-state {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.raw-state pre {
+  max-height: 14rem;
+  margin: 0.4rem 0 0;
+  padding: 0.5rem;
+  overflow: auto;
+  background: var(--oa-bg);
+  border-radius: var(--oa-radius);
+  font-family: var(--oa-mono);
+}
+
+/* Code view */
+
+.code {
+  position: relative; /* offsetParent for auto-scroll */
+  flex: 1;
+  min-height: 0;
+  max-height: calc(100vh - var(--oa-topbar-height) - 15rem);
+  overflow: auto;
+  background: var(--oa-code-bg);
+  border-radius: 0 0 var(--oa-radius) var(--oa-radius);
+}
+
+.code-lines {
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+  font-family: var(--oa-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.code-line {
+  display: flex;
+  border-left: 4px solid transparent;
+}
+
+.code-num {
+  flex: none;
+  width: 3.25rem;
+  padding-right: 0.75rem;
+  color: var(--oa-muted);
+  text-align: right;
+  user-select: none;
+}
+
+.code-src {
+  flex: 1;
+  padding-right: var(--oa-gap);
+  white-space: pre;
+}
+
+.code-line.is-current {
+  background: var(--oa-line-current-bg);
+  border-left-color: var(--oa-line-current-mark);
+  font-weight: 600;
+}
+
+/* Not only color: an arrow marks the current line */
+.code-line.is-current .code-num::before {
+  content: "▶ ";
+  color: var(--oa-line-current-mark);
+}
+
+/* Comment */
+
+.comment {
+  min-height: 3em;
+  margin: 0 0 0.75rem;
+  font-size: 1.075rem;
+}
+
+.comment:focus {
+  outline: none;
+}
+
+/* Controls */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.controls-buttons {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.icon-btn {
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+}
+
+.icon-btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+.step-slider {
+  flex: 1 1 12rem;
+  min-width: 8rem;
+  accent-color: var(--oa-accent);
+}
+
+.step-counter {
+  min-width: 7.5rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.controls-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+}
+
+select {
+  min-height: 2.5rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--oa-border);
+  border-radius: var(--oa-radius);
+  background: var(--oa-surface);
+  color: var(--oa-text);
+  font: inherit;
+}
+
+/* Error screen (lesson could not be opened) */
+
+.error-screen {
+  max-width: 40rem;
+  margin: 3rem auto;
+  padding: 1.5rem;
+  background: var(--oa-surface);
+  border: 1px solid var(--oa-border);
+  border-top: 4px solid var(--oa-danger);
+  border-radius: var(--oa-radius);
+}
+
+.error-title {
+  margin: 0 0 0.5rem;
+}
+
+.error-text {
+  margin: 0 0 1rem;
+  color: var(--oa-muted);
+  overflow-wrap: anywhere;
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+/* Drag-and-drop overlay */
+
+.drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: var(--oa-overlay);
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* ---------- Catalog ---------- */
+
+.catalog {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--oa-gap);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+  margin-bottom: var(--oa-gap);
+}
+
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.875rem;
+}
+
+.filter-count {
+  margin: 0 0 0.5rem auto;
+  color: var(--oa-muted);
+  font-size: 0.875rem;
+}
+
+.catalog-status {
+  color: var(--oa-muted);
+}
+
+.catalog-status:empty {
+  display: none;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--oa-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--oa-gap);
+  background: var(--oa-surface);
+  border: 1px solid var(--oa-border);
+  border-radius: var(--oa-radius);
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--oa-accent);
+}
+
+.card-title {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+/* The whole card is clickable through the title link */
+.card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card-title a:focus-visible {
+  outline: none;
+}
+
+.card:focus-within {
+  outline: 3px solid var(--oa-focus);
+  outline-offset: 2px;
+}
+
+.card-text {
+  flex: 1;
+  margin: 0 0 0.75rem;
+  color: var(--oa-muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--oa-border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.card-progress {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.footer {
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  padding: var(--oa-gap);
+  color: var(--oa-muted);
+  font-size: 0.875rem;
+}
+
+/* ---------- Narrow screens: code goes under the scene ---------- */
+
+@media (max-width: 767.98px) {
+  :root {
+    --oa-gap: 0.75rem;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .topbar-text {
+    flex-basis: 100%;
+    order: -1;
+  }
+
+  .player {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "scene"
+      "code"
+      "bottom";
+    padding: var(--oa-gap) var(--oa-gap) 0;
+  }
+
+  .code {
+    max-height: 18rem;
+  }
+
+  /* Comment and buttons stay at the bottom of the screen while scrolling */
+  .bottom-panel {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    border-radius: var(--oa-radius) var(--oa-radius) 0 0;
+    box-shadow: 0 -4px 12px rgb(0 0 0 / 0.08);
+  }
+
+  .comment {
+    min-height: 0;
+    font-size: 1rem;
+  }
+
+  .step-counter {
+    min-width: 0;
+  }
+
+  .filter-count {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .code {
+    scroll-behavior: smooth;
+  }
+}
