@@ -76,3 +76,14 @@ def test_root_redirects_to_player(client):
 
 def test_swagger_docs(client):
     assert client.get("/docs").status_code == 200
+
+
+def test_lesson_saved_with_bom_is_served(tmp_path, monkeypatch, client):
+    from backend import main
+
+    lesson = (ROOT / "lessons" / "bubble-sort.json").read_bytes()
+    (tmp_path / "bubble-sort.json").write_bytes(b"\xef\xbb\xbf" + lesson)
+    monkeypatch.setattr(main, "LESSONS_DIR", tmp_path)
+    r = client.get("/api/lessons/bubble-sort")
+    assert r.status_code == 200
+    assert r.json()["id"] == "bubble-sort"

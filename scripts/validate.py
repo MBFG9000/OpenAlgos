@@ -304,7 +304,7 @@ def validate_file(path: Path, validator: Draft202012Validator | None = None) -> 
     if not path.is_file():
         return [f"{path.name}: это не файл"]
     try:
-        with path.open(encoding="utf-8") as f:
+        with path.open(encoding="utf-8-sig") as f:
             lesson = json.load(f)
     except UnicodeDecodeError:
         return [f"{path.name}: файл не в кодировке UTF-8"]

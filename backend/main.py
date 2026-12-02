@@ -33,7 +33,7 @@ app = FastAPI(
 
 
 def read_json(path: Path):
-    with path.open(encoding="utf-8") as f:
+    with path.open(encoding="utf-8-sig") as f:
         return json.load(f)
 
 

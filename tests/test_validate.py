@@ -103,3 +103,12 @@ def test_non_utf8_file_is_reported(tmp_path, schema):
     bad = tmp_path / "utf16.json"
     bad.write_bytes(b"\xff\xfe{}")
     assert validate.validate_file(bad, schema) == ["utf16.json: файл не в кодировке UTF-8"]
+
+
+def test_utf8_with_bom_is_accepted(tmp_path, schema):
+    # Notepad and PowerShell on Windows save UTF-8 with a BOM; such a lesson is still valid
+    source = FIXTURES / "valid" / "all-types.json"
+    with_bom = tmp_path / "all-types.json"
+    with_bom.write_bytes(b"\xef\xbb\xbf" + source.read_bytes())
+    assert validate.validate_file(with_bom, schema) == []
+    assert [e["id"] for e in build_index.build_index(tmp_path)] == ["all-types"]

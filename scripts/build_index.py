@@ -22,7 +22,7 @@ def build_index(lessons_dir: Path = LESSONS_DIR) -> list[dict]:
     for path in sorted(lessons_dir.glob("*.json")):
         if path.name == "index.json":
             continue
-        with path.open(encoding="utf-8") as f:
+        with path.open(encoding="utf-8-sig") as f:
             lesson = json.load(f)
         entries.append({field: lesson.get(field) for field in FIELDS})
     return sorted(entries, key=lambda e: str(e["id"]))
