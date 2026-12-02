@@ -1,0 +1,274 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bfs",
+  "title": "Обход графа в ширину (BFS)",
+  "description": "Обходим граф «волнами»: сначала соседей стартовой вершины, потом их соседей. Очередь гарантирует, что ближние вершины обрабатываются раньше дальних.",
+  "topic": "graphs",
+  "difficulty": "medium",
+  "locale": "ru",
+  "authors": ["OpenAlgos Team"],
+  "license": "CC-BY-4.0",
+  "code": {
+    "language": "python",
+    "lines": [
+      "from collections import deque",
+      "",
+      "def bfs(graph, start):",
+      "    visited = {start}",
+      "    queue = deque([start])",
+      "    while queue:",
+      "        u = queue.popleft()",
+      "        for v in graph[u]:",
+      "            if v not in visited:",
+      "                visited.add(v)",
+      "                queue.append(v)"
+    ]
+  },
+  "roles": {
+    "current": {"label": "Текущая вершина u", "color": "yellow"},
+    "neighbor": {"label": "Сосед v", "color": "blue"},
+    "visited": {"label": "Посещена", "color": "green"},
+    "tree": {"label": "Путь обхода", "color": "purple"}
+  },
+  "structures": [
+    {"id": "g", "type": "graph", "label": "Граф"},
+    {"id": "q", "type": "queue", "label": "Очередь"},
+    {"id": "vars", "type": "variables", "label": "Переменные"}
+  ],
+  "steps": [
+    {
+      "line": 3,
+      "comment": "Граф из 7 вершин. Обойдём его в ширину, начиная с A: сначала ближние вершины, потом дальние.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}]},
+        "q": {"values": []},
+        "vars": {"values": {"u": "—", "v": "—", "порядок": "—"}}
+      }
+    },
+    {
+      "line": 5,
+      "comment": "Отмечаем A посещённой и кладём в очередь. Очередь хранит вершины, соседей которых мы ещё не смотрели.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"visited": ["A"]}},
+        "q": {"values": ["A"], "highlight": {"neighbor": [0]}},
+        "vars": {"values": {"u": "—", "v": "—", "порядок": "—"}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "Достаём из начала очереди A. Посмотрим всех её соседей: B, C.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["A"]}, "pointers": {"u": "A"}},
+        "q": {"values": []},
+        "vars": {"values": {"u": "A", "v": "—", "порядок": "A"}}
+      }
+    },
+    {
+      "line": 11,
+      "comment": "B ещё не посещена: отмечаем её и ставим в конец очереди. Путь от A до B: 1 ребро.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["A"], "neighbor": ["B"], "tree": ["A-B"]}, "pointers": {"u": "A", "v": "B"}},
+        "q": {"values": ["B"], "highlight": {"neighbor": [0]}},
+        "vars": {"values": {"u": "A", "v": "B", "порядок": "A"}}
+      }
+    },
+    {
+      "line": 11,
+      "comment": "C ещё не посещена: отмечаем её и ставим в конец очереди. Путь от A до C: 1 ребро.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["A"], "neighbor": ["C"], "visited": ["B"], "tree": ["A-B", "A-C"]}, "pointers": {"u": "A", "v": "C"}},
+        "q": {"values": ["B", "C"], "highlight": {"neighbor": [1]}},
+        "vars": {"values": {"u": "A", "v": "C", "порядок": "A"}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "Достаём из начала очереди B. Посмотрим всех её соседей: A, D, E.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["B"], "visited": ["A", "C"], "tree": ["A-B", "A-C"]}, "pointers": {"u": "B"}},
+        "q": {"values": ["C"]},
+        "vars": {"values": {"u": "B", "v": "—", "порядок": "A, B"}}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "A уже посещена, второй раз её в очередь не кладём.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["B"], "neighbor": ["A"], "visited": ["C"], "tree": ["A-B", "A-C"]}, "pointers": {"u": "B", "v": "A"}},
+        "q": {"values": ["C"]},
+        "vars": {"values": {"u": "B", "v": "A", "порядок": "A, B"}}
+      }
+    },
+    {
+      "line": 11,
+      "comment": "D ещё не посещена: отмечаем её и ставим в конец очереди. Путь от A до D: 2 ребра.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["B"], "neighbor": ["D"], "visited": ["A", "C"], "tree": ["A-B", "A-C", "B-D"]}, "pointers": {"u": "B", "v": "D"}},
+        "q": {"values": ["C", "D"], "highlight": {"neighbor": [1]}},
+        "vars": {"values": {"u": "B", "v": "D", "порядок": "A, B"}}
+      }
+    },
+    {
+      "line": 11,
+      "comment": "E ещё не посещена: отмечаем её и ставим в конец очереди. Путь от A до E: 2 ребра.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["B"], "neighbor": ["E"], "visited": ["A", "C", "D"], "tree": ["A-B", "A-C", "B-D", "B-E"]}, "pointers": {"u": "B", "v": "E"}},
+        "q": {"values": ["C", "D", "E"], "highlight": {"neighbor": [2]}},
+        "vars": {"values": {"u": "B", "v": "E", "порядок": "A, B"}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "Достаём из начала очереди C. Посмотрим всех её соседей: A, E, F.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["C"], "visited": ["A", "B", "D", "E"], "tree": ["A-B", "A-C", "B-D", "B-E"]}, "pointers": {"u": "C"}},
+        "q": {"values": ["D", "E"]},
+        "vars": {"values": {"u": "C", "v": "—", "порядок": "A, B, C"}}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "A уже посещена, второй раз её в очередь не кладём.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["C"], "neighbor": ["A"], "visited": ["B", "D", "E"], "tree": ["A-B", "A-C", "B-D", "B-E"]}, "pointers": {"u": "C", "v": "A"}},
+        "q": {"values": ["D", "E"]},
+        "vars": {"values": {"u": "C", "v": "A", "порядок": "A, B, C"}}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "E уже посещена, второй раз её в очередь не кладём.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["C"], "neighbor": ["E"], "visited": ["A", "B", "D"], "tree": ["A-B", "A-C", "B-D", "B-E"]}, "pointers": {"u": "C", "v": "E"}},
+        "q": {"values": ["D", "E"]},
+        "vars": {"values": {"u": "C", "v": "E", "порядок": "A, B, C"}}
+      }
+    },
+    {
+      "line": 11,
+      "comment": "F ещё не посещена: отмечаем её и ставим в конец очереди. Путь от A до F: 2 ребра.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["C"], "neighbor": ["F"], "visited": ["A", "B", "D", "E"], "tree": ["A-B", "A-C", "B-D", "B-E", "C-F"]}, "pointers": {"u": "C", "v": "F"}},
+        "q": {"values": ["D", "E", "F"], "highlight": {"neighbor": [2]}},
+        "vars": {"values": {"u": "C", "v": "F", "порядок": "A, B, C"}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "Достаём из начала очереди D. Посмотрим всех её соседей: B, G.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["D"], "visited": ["A", "B", "C", "E", "F"], "tree": ["A-B", "A-C", "B-D", "B-E", "C-F"]}, "pointers": {"u": "D"}},
+        "q": {"values": ["E", "F"]},
+        "vars": {"values": {"u": "D", "v": "—", "порядок": "A, B, C, D"}}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "B уже посещена, второй раз её в очередь не кладём.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["D"], "neighbor": ["B"], "visited": ["A", "C", "E", "F"], "tree": ["A-B", "A-C", "B-D", "B-E", "C-F"]}, "pointers": {"u": "D", "v": "B"}},
+        "q": {"values": ["E", "F"]},
+        "vars": {"values": {"u": "D", "v": "B", "порядок": "A, B, C, D"}}
+      }
+    },
+    {
+      "line": 11,
+      "comment": "G ещё не посещена: отмечаем её и ставим в конец очереди. Путь от A до G: 3 ребра.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["D"], "neighbor": ["G"], "visited": ["A", "B", "C", "E", "F"], "tree": ["A-B", "A-C", "B-D", "B-E", "C-F", "D-G"]}, "pointers": {"u": "D", "v": "G"}},
+        "q": {"values": ["E", "F", "G"], "highlight": {"neighbor": [2]}},
+        "vars": {"values": {"u": "D", "v": "G", "порядок": "A, B, C, D"}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "Достаём из начала очереди E. Посмотрим всех её соседей: B, C, G.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["E"], "visited": ["A", "B", "C", "D", "F", "G"], "tree": ["A-B", "A-C", "B-D", "B-E", "C-F", "D-G"]}, "pointers": {"u": "E"}},
+        "q": {"values": ["F", "G"]},
+        "vars": {"values": {"u": "E", "v": "—", "порядок": "A, B, C, D, E"}}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "B уже посещена, второй раз её в очередь не кладём.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["E"], "neighbor": ["B"], "visited": ["A", "C", "D", "F", "G"], "tree": ["A-B", "A-C", "B-D", "B-E", "C-F", "D-G"]}, "pointers": {"u": "E", "v": "B"}},
+        "q": {"values": ["F", "G"]},
+        "vars": {"values": {"u": "E", "v": "B", "порядок": "A, B, C, D, E"}}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "C уже посещена, второй раз её в очередь не кладём.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["E"], "neighbor": ["C"], "visited": ["A", "B", "D", "F", "G"], "tree": ["A-B", "A-C", "B-D", "B-E", "C-F", "D-G"]}, "pointers": {"u": "E", "v": "C"}},
+        "q": {"values": ["F", "G"]},
+        "vars": {"values": {"u": "E", "v": "C", "порядок": "A, B, C, D, E"}}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "G уже посещена, второй раз её в очередь не кладём.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["E"], "neighbor": ["G"], "visited": ["A", "B", "C", "D", "F"], "tree": ["A-B", "A-C", "B-D", "B-E", "C-F", "D-G"]}, "pointers": {"u": "E", "v": "G"}},
+        "q": {"values": ["F", "G"]},
+        "vars": {"values": {"u": "E", "v": "G", "порядок": "A, B, C, D, E"}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "Достаём из начала очереди F. Посмотрим всех её соседей: C.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["F"], "visited": ["A", "B", "C", "D", "E", "G"], "tree": ["A-B", "A-C", "B-D", "B-E", "C-F", "D-G"]}, "pointers": {"u": "F"}},
+        "q": {"values": ["G"]},
+        "vars": {"values": {"u": "F", "v": "—", "порядок": "A, B, C, D, E, F"}}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "C уже посещена, второй раз её в очередь не кладём.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["F"], "neighbor": ["C"], "visited": ["A", "B", "D", "E", "G"], "tree": ["A-B", "A-C", "B-D", "B-E", "C-F", "D-G"]}, "pointers": {"u": "F", "v": "C"}},
+        "q": {"values": ["G"]},
+        "vars": {"values": {"u": "F", "v": "C", "порядок": "A, B, C, D, E, F"}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "Достаём из начала очереди G. Посмотрим всех её соседей: D, E.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["G"], "visited": ["A", "B", "C", "D", "E", "F"], "tree": ["A-B", "A-C", "B-D", "B-E", "C-F", "D-G"]}, "pointers": {"u": "G"}},
+        "q": {"values": []},
+        "vars": {"values": {"u": "G", "v": "—", "порядок": "A, B, C, D, E, F, G"}}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "D уже посещена, второй раз её в очередь не кладём.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["G"], "neighbor": ["D"], "visited": ["A", "B", "C", "E", "F"], "tree": ["A-B", "A-C", "B-D", "B-E", "C-F", "D-G"]}, "pointers": {"u": "G", "v": "D"}},
+        "q": {"values": []},
+        "vars": {"values": {"u": "G", "v": "D", "порядок": "A, B, C, D, E, F, G"}}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "E уже посещена, второй раз её в очередь не кладём.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"current": ["G"], "neighbor": ["E"], "visited": ["A", "B", "C", "D", "F"], "tree": ["A-B", "A-C", "B-D", "B-E", "C-F", "D-G"]}, "pointers": {"u": "G", "v": "E"}},
+        "q": {"values": []},
+        "vars": {"values": {"u": "G", "v": "E", "порядок": "A, B, C, D, E, F, G"}}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Очередь пуста: все достижимые вершины посещены. Порядок обхода: A, B, C, D, E, F, G. Фиолетовые рёбра — кратчайшие пути от A.",
+      "state": {
+        "g": {"directed": false, "nodes": [{"id": "A", "label": "A", "x": 50, "y": 8}, {"id": "B", "label": "B", "x": 25, "y": 38}, {"id": "C", "label": "C", "x": 75, "y": 38}, {"id": "D", "label": "D", "x": 10, "y": 70}, {"id": "E", "label": "E", "x": 50, "y": 68}, {"id": "F", "label": "F", "x": 90, "y": 70}, {"id": "G", "label": "G", "x": 30, "y": 95}], "edges": [{"from": "A", "to": "B"}, {"from": "A", "to": "C"}, {"from": "B", "to": "D"}, {"from": "B", "to": "E"}, {"from": "C", "to": "E"}, {"from": "C", "to": "F"}, {"from": "D", "to": "G"}, {"from": "E", "to": "G"}], "highlight": {"visited": ["A", "B", "C", "D", "E", "F", "G"], "tree": ["A-B", "A-C", "B-D", "B-E", "C-F", "D-G"]}},
+        "q": {"values": []},
+        "vars": {"values": {"u": "—", "v": "—", "порядок": "A, B, C, D, E, F, G"}}
+      }
+    }
+  ]
+}

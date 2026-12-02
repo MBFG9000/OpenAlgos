@@ -1,0 +1,309 @@
+{
+  "schemaVersion": "1.0",
+  "id": "tree-inorder",
+  "title": "Симметричный обход дерева",
+  "description": "Обходим двоичное дерево поиска в порядке «левое поддерево, узел, правое поддерево» без рекурсии, со стеком. В результате числа выходят по возрастанию.",
+  "topic": "trees",
+  "difficulty": "medium",
+  "locale": "ru",
+  "authors": ["OpenAlgos Team"],
+  "license": "CC-BY-4.0",
+  "code": {
+    "language": "python",
+    "lines": [
+      "def inorder(root):",
+      "    stack, result = [], []",
+      "    node = root",
+      "    while stack or node:",
+      "        while node:",
+      "            stack.append(node)",
+      "            node = node.left",
+      "        node = stack.pop()",
+      "        result.append(node.value)",
+      "        node = node.right",
+      "    return result"
+    ]
+  },
+  "roles": {
+    "current": {"label": "Текущий узел", "color": "yellow"},
+    "in-stack": {"label": "Ждёт в стеке", "color": "blue"},
+    "done": {"label": "Уже в результате", "color": "green"}
+  },
+  "structures": [
+    {"id": "t", "type": "tree", "label": "Дерево"},
+    {"id": "st", "type": "stack", "label": "Стек"},
+    {"id": "res", "type": "array", "label": "result"}
+  ],
+  "steps": [
+    {
+      "line": 3,
+      "comment": "Дерево поиска из 7 узлов: слева от каждого узла меньшие числа, справа большие. Начинаем с корня 50.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [50]}, "pointers": {"node": 50}},
+        "st": {"values": []},
+        "res": {"values": []}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Кладём 50 в стек: к нему вернёмся, когда обойдём его левое поддерево. Идём в левого ребёнка 30.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [50]}, "pointers": {"node": 50}},
+        "st": {"values": [50], "highlight": {"current": [0]}},
+        "res": {"values": []}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Кладём 30 в стек: к нему вернёмся, когда обойдём его левое поддерево. Идём в левого ребёнка 20.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [30], "in-stack": [50]}, "pointers": {"node": 30}},
+        "st": {"values": [50, 30], "highlight": {"current": [1]}},
+        "res": {"values": []}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Кладём 20 в стек: к нему вернёмся, когда обойдём его левое поддерево. Левого ребёнка нет: спускаться влево некуда.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [20], "in-stack": [50, 30]}, "pointers": {"node": 20}},
+        "st": {"values": [50, 30, 20], "highlight": {"current": [2]}},
+        "res": {"values": []}
+      }
+    },
+    {
+      "line": 8,
+      "comment": "Снимаем с вершины стека 20: всё, что левее него, уже обойдено.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [20], "in-stack": [50, 30]}, "pointers": {"node": 20}},
+        "st": {"values": [50, 30]},
+        "res": {"values": []}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "Записываем 20 в результат.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [20], "in-stack": [50, 30]}, "pointers": {"node": 20}},
+        "st": {"values": [50, 30]},
+        "res": {"values": [20], "highlight": {"done": [0]}}
+      }
+    },
+    {
+      "line": 10,
+      "comment": "Правого ребёнка у 20 нет. Возвращаемся к 30 из стека.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [20], "in-stack": [50, 30]}, "pointers": {"node": 20}},
+        "st": {"values": [50, 30]},
+        "res": {"values": [20]}
+      }
+    },
+    {
+      "line": 8,
+      "comment": "Снимаем с вершины стека 30: всё, что левее него, уже обойдено.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [30], "in-stack": [50], "done": [20]}, "pointers": {"node": 30}},
+        "st": {"values": [50]},
+        "res": {"values": [20]}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "Записываем 30 в результат.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [30], "in-stack": [50], "done": [20]}, "pointers": {"node": 30}},
+        "st": {"values": [50]},
+        "res": {"values": [20, 30], "highlight": {"done": [1]}}
+      }
+    },
+    {
+      "line": 10,
+      "comment": "У 30 есть правый ребёнок 40: теперь обходим его поддерево.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [30], "in-stack": [50], "done": [20]}, "pointers": {"node": 30}},
+        "st": {"values": [50]},
+        "res": {"values": [20, 30]}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Кладём 40 в стек: к нему вернёмся, когда обойдём его левое поддерево. Левого ребёнка нет: спускаться влево некуда.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [40], "in-stack": [50], "done": [20, 30]}, "pointers": {"node": 40}},
+        "st": {"values": [50, 40], "highlight": {"current": [1]}},
+        "res": {"values": [20, 30]}
+      }
+    },
+    {
+      "line": 8,
+      "comment": "Снимаем с вершины стека 40: всё, что левее него, уже обойдено.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [40], "in-stack": [50], "done": [20, 30]}, "pointers": {"node": 40}},
+        "st": {"values": [50]},
+        "res": {"values": [20, 30]}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "Записываем 40 в результат.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [40], "in-stack": [50], "done": [20, 30]}, "pointers": {"node": 40}},
+        "st": {"values": [50]},
+        "res": {"values": [20, 30, 40], "highlight": {"done": [2]}}
+      }
+    },
+    {
+      "line": 10,
+      "comment": "Правого ребёнка у 40 нет. Возвращаемся к 50 из стека.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [40], "in-stack": [50], "done": [20, 30]}, "pointers": {"node": 40}},
+        "st": {"values": [50]},
+        "res": {"values": [20, 30, 40]}
+      }
+    },
+    {
+      "line": 8,
+      "comment": "Снимаем с вершины стека 50: всё, что левее него, уже обойдено.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [50], "done": [20, 30, 40]}, "pointers": {"node": 50}},
+        "st": {"values": []},
+        "res": {"values": [20, 30, 40]}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "Записываем 50 в результат.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [50], "done": [20, 30, 40]}, "pointers": {"node": 50}},
+        "st": {"values": []},
+        "res": {"values": [20, 30, 40, 50], "highlight": {"done": [3]}}
+      }
+    },
+    {
+      "line": 10,
+      "comment": "У 50 есть правый ребёнок 70: теперь обходим его поддерево.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [50], "done": [20, 30, 40]}, "pointers": {"node": 50}},
+        "st": {"values": []},
+        "res": {"values": [20, 30, 40, 50]}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Кладём 70 в стек: к нему вернёмся, когда обойдём его левое поддерево. Идём в левого ребёнка 60.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [70], "done": [20, 30, 40, 50]}, "pointers": {"node": 70}},
+        "st": {"values": [70], "highlight": {"current": [0]}},
+        "res": {"values": [20, 30, 40, 50]}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Кладём 60 в стек: к нему вернёмся, когда обойдём его левое поддерево. Левого ребёнка нет: спускаться влево некуда.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [60], "in-stack": [70], "done": [20, 30, 40, 50]}, "pointers": {"node": 60}},
+        "st": {"values": [70, 60], "highlight": {"current": [1]}},
+        "res": {"values": [20, 30, 40, 50]}
+      }
+    },
+    {
+      "line": 8,
+      "comment": "Снимаем с вершины стека 60: всё, что левее него, уже обойдено.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [60], "in-stack": [70], "done": [20, 30, 40, 50]}, "pointers": {"node": 60}},
+        "st": {"values": [70]},
+        "res": {"values": [20, 30, 40, 50]}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "Записываем 60 в результат.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [60], "in-stack": [70], "done": [20, 30, 40, 50]}, "pointers": {"node": 60}},
+        "st": {"values": [70]},
+        "res": {"values": [20, 30, 40, 50, 60], "highlight": {"done": [4]}}
+      }
+    },
+    {
+      "line": 10,
+      "comment": "Правого ребёнка у 60 нет. Возвращаемся к 70 из стека.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [60], "in-stack": [70], "done": [20, 30, 40, 50]}, "pointers": {"node": 60}},
+        "st": {"values": [70]},
+        "res": {"values": [20, 30, 40, 50, 60]}
+      }
+    },
+    {
+      "line": 8,
+      "comment": "Снимаем с вершины стека 70: всё, что левее него, уже обойдено.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [70], "done": [20, 30, 40, 50, 60]}, "pointers": {"node": 70}},
+        "st": {"values": []},
+        "res": {"values": [20, 30, 40, 50, 60]}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "Записываем 70 в результат.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [70], "done": [20, 30, 40, 50, 60]}, "pointers": {"node": 70}},
+        "st": {"values": []},
+        "res": {"values": [20, 30, 40, 50, 60, 70], "highlight": {"done": [5]}}
+      }
+    },
+    {
+      "line": 10,
+      "comment": "У 70 есть правый ребёнок 80: теперь обходим его поддерево.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [70], "done": [20, 30, 40, 50, 60]}, "pointers": {"node": 70}},
+        "st": {"values": []},
+        "res": {"values": [20, 30, 40, 50, 60, 70]}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Кладём 80 в стек: к нему вернёмся, когда обойдём его левое поддерево. Левого ребёнка нет: спускаться влево некуда.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [80], "done": [20, 30, 40, 50, 60, 70]}, "pointers": {"node": 80}},
+        "st": {"values": [80], "highlight": {"current": [0]}},
+        "res": {"values": [20, 30, 40, 50, 60, 70]}
+      }
+    },
+    {
+      "line": 8,
+      "comment": "Снимаем с вершины стека 80: всё, что левее него, уже обойдено.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [80], "done": [20, 30, 40, 50, 60, 70]}, "pointers": {"node": 80}},
+        "st": {"values": []},
+        "res": {"values": [20, 30, 40, 50, 60, 70]}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "Записываем 80 в результат.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [80], "done": [20, 30, 40, 50, 60, 70]}, "pointers": {"node": 80}},
+        "st": {"values": []},
+        "res": {"values": [20, 30, 40, 50, 60, 70, 80], "highlight": {"done": [6]}}
+      }
+    },
+    {
+      "line": 10,
+      "comment": "Правого ребёнка у 80 нет. Стек пуст, и узлов больше нет.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"current": [80], "done": [20, 30, 40, 50, 60, 70]}, "pointers": {"node": 80}},
+        "st": {"values": []},
+        "res": {"values": [20, 30, 40, 50, 60, 70, 80]}
+      }
+    },
+    {
+      "line": 11,
+      "comment": "Обход закончен: 20, 30, 40, 50, 60, 70, 80. Числа вышли по возрастанию — так симметричный обход сортирует дерево поиска.",
+      "state": {
+        "t": {"root": 50, "nodes": [{"id": 50, "value": 50, "left": 30, "right": 70}, {"id": 30, "value": 30, "left": 20, "right": 40}, {"id": 70, "value": 70, "left": 60, "right": 80}, {"id": 20, "value": 20, "left": null, "right": null}, {"id": 40, "value": 40, "left": null, "right": null}, {"id": 60, "value": 60, "left": null, "right": null}, {"id": 80, "value": 80, "left": null, "right": null}], "highlight": {"done": [20, 30, 40, 50, 60, 70, 80]}},
+        "st": {"values": []},
+        "res": {"values": [20, 30, 40, 50, 60, 70, 80]}
+      }
+    }
+  ]
+}

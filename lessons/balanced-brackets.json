@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0",
+  "id": "balanced-brackets",
+  "title": "Проверка скобок",
+  "description": "Проверяем, правильно ли расставлены скобки: каждая открывающая кладётся в стек, а закрывающая должна совпасть с вершиной стека.",
+  "topic": "stack-queue",
+  "difficulty": "easy",
+  "locale": "ru",
+  "authors": ["OpenAlgos Team"],
+  "license": "CC-BY-4.0",
+  "code": {
+    "language": "python",
+    "lines": [
+      "def is_balanced(s):",
+      "    pairs = {')': '(', ']': '[', '}': '{'}",
+      "    stack = []",
+      "    for ch in s:",
+      "        if ch in '([{':",
+      "            stack.append(ch)",
+      "        elif not stack or stack.pop() != pairs[ch]:",
+      "            return False",
+      "    return not stack"
+    ]
+  },
+  "roles": {
+    "current": {"label": "Текущий символ", "color": "yellow"},
+    "match": {"label": "Пара совпала", "color": "green"},
+    "done": {"label": "Проверено", "color": "gray"},
+    "push": {"label": "Положили", "color": "blue"}
+  },
+  "structures": [
+    {"id": "s", "type": "array", "label": "s"},
+    {"id": "stack", "type": "stack", "label": "Стек"},
+    {"id": "vars", "type": "variables", "label": "Переменные"}
+  ],
+  "steps": [
+    {
+      "line": 3,
+      "comment": "Строка «{[()()]}». Стек пока пуст: в нём будем держать открытые, но ещё не закрытые скобки.",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"]},
+        "stack": {"values": []},
+        "vars": {"values": {"ch": "—"}}
+      }
+    },
+    {
+      "line": 5,
+      "comment": "Символ «{» — открывающая скобка.",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"current": [0]}, "pointers": {"ch": 0}},
+        "stack": {"values": []},
+        "vars": {"values": {"ch": "{"}}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Кладём «{» на вершину стека: её должна закрыть парная «}».",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"current": [0]}, "pointers": {"ch": 0}},
+        "stack": {"values": ["{"], "highlight": {"push": [0]}},
+        "vars": {"values": {"ch": "{"}}
+      }
+    },
+    {
+      "line": 5,
+      "comment": "Символ «[» — открывающая скобка.",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"done": [0], "current": [1]}, "pointers": {"ch": 1}},
+        "stack": {"values": ["{"]},
+        "vars": {"values": {"ch": "["}}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Кладём «[» на вершину стека: её должна закрыть парная «]».",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"done": [0], "current": [1]}, "pointers": {"ch": 1}},
+        "stack": {"values": ["{", "["], "highlight": {"push": [1]}},
+        "vars": {"values": {"ch": "["}}
+      }
+    },
+    {
+      "line": 5,
+      "comment": "Символ «(» — открывающая скобка.",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"done": [0, 1], "current": [2]}, "pointers": {"ch": 2}},
+        "stack": {"values": ["{", "["]},
+        "vars": {"values": {"ch": "("}}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Кладём «(» на вершину стека: её должна закрыть парная «)».",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"done": [0, 1], "current": [2]}, "pointers": {"ch": 2}},
+        "stack": {"values": ["{", "[", "("], "highlight": {"push": [2]}},
+        "vars": {"values": {"ch": "("}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "Символ «)» — закрывающая. Ей нужна пара «(» на вершине стека, а там «(».",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"done": [0, 1, 2], "current": [3]}, "pointers": {"ch": 3}},
+        "stack": {"values": ["{", "[", "("], "highlight": {"current": [2]}},
+        "vars": {"values": {"ch": ")"}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "«(» и «)» — пара. Снимаем «(» со стека и идём дальше.",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"done": [0, 1, 2], "match": [3]}, "pointers": {"ch": 3}},
+        "stack": {"values": ["{", "["]},
+        "vars": {"values": {"ch": ")"}}
+      }
+    },
+    {
+      "line": 5,
+      "comment": "Символ «(» — открывающая скобка.",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"done": [0, 1, 2, 3], "current": [4]}, "pointers": {"ch": 4}},
+        "stack": {"values": ["{", "["]},
+        "vars": {"values": {"ch": "("}}
+      }
+    },
+    {
+      "line": 6,
+      "comment": "Кладём «(» на вершину стека: её должна закрыть парная «)».",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"done": [0, 1, 2, 3], "current": [4]}, "pointers": {"ch": 4}},
+        "stack": {"values": ["{", "[", "("], "highlight": {"push": [2]}},
+        "vars": {"values": {"ch": "("}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "Символ «)» — закрывающая. Ей нужна пара «(» на вершине стека, а там «(».",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"done": [0, 1, 2, 3, 4], "current": [5]}, "pointers": {"ch": 5}},
+        "stack": {"values": ["{", "[", "("], "highlight": {"current": [2]}},
+        "vars": {"values": {"ch": ")"}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "«(» и «)» — пара. Снимаем «(» со стека и идём дальше.",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"done": [0, 1, 2, 3, 4], "match": [5]}, "pointers": {"ch": 5}},
+        "stack": {"values": ["{", "["]},
+        "vars": {"values": {"ch": ")"}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "Символ «]» — закрывающая. Ей нужна пара «[» на вершине стека, а там «[».",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"done": [0, 1, 2, 3, 4, 5], "current": [6]}, "pointers": {"ch": 6}},
+        "stack": {"values": ["{", "["], "highlight": {"current": [1]}},
+        "vars": {"values": {"ch": "]"}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "«[» и «]» — пара. Снимаем «[» со стека и идём дальше.",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"done": [0, 1, 2, 3, 4, 5], "match": [6]}, "pointers": {"ch": 6}},
+        "stack": {"values": ["{"]},
+        "vars": {"values": {"ch": "]"}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "Символ «}» — закрывающая. Ей нужна пара «{» на вершине стека, а там «{».",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"done": [0, 1, 2, 3, 4, 5, 6], "current": [7]}, "pointers": {"ch": 7}},
+        "stack": {"values": ["{"], "highlight": {"current": [0]}},
+        "vars": {"values": {"ch": "}"}}
+      }
+    },
+    {
+      "line": 7,
+      "comment": "«{» и «}» — пара. Снимаем «{» со стека и идём дальше.",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"done": [0, 1, 2, 3, 4, 5, 6], "match": [7]}, "pointers": {"ch": 7}},
+        "stack": {"values": []},
+        "vars": {"values": {"ch": "}"}}
+      }
+    },
+    {
+      "line": 9,
+      "comment": "Строка закончилась, и стек пуст: каждая скобка нашла пару. Ответ: True.",
+      "state": {
+        "s": {"values": ["{", "[", "(", ")", "(", ")", "]", "}"], "highlight": {"done": [0, 1, 2, 3, 4, 5, 6, 7]}},
+        "stack": {"values": []},
+        "vars": {"values": {"ch": "}"}}
+      }
+    }
+  ]
+}
