@@ -200,3 +200,55 @@
   font-size: 12px;
   font-weight: 700;
 }
+/* --- Граф --- */
+
+.renderer-graph {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.graph-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.graph-edge {
+  stroke: var(--role-color, var(--oa-border));
+  stroke-width: 2;
+}
+
+/* у подсвеченного ребра линия толще: пастельный цвет сам по себе на линии почти не виден */
+.graph-edge-marked {
+  stroke-width: 4;
+}
+
+.graph-arrow {
+  fill: var(--oa-border);
+}
+
+.graph-weight {
+  fill: var(--oa-muted);
+  font-family: var(--oa-mono);
+  font-size: 12px;
+}
+
+.graph-node {
+  fill: var(--role-color, var(--oa-surface));
+  stroke: var(--oa-border);
+  stroke-width: 1.5;
+}
+
+.graph-label {
+  fill: var(--oa-text);
+  font-family: var(--oa-mono);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.graph-pointer {
+  fill: var(--oa-accent);
+  font-family: var(--oa-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
