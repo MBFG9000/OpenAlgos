@@ -8,8 +8,8 @@ is highlighted while arrays, stacks, queues, trees and graphs change on screen.
 Anyone can write a new lesson by adding a JSON file, so teachers and students can build and share
 their own courses without programming the interface.
 
-> **Status:** prototype in progress (v0.1). The lesson format, validator, backend API, lesson catalog and
-> player are ready; the structure renderers (array, stack, tree, graph…) are being built.
+> **Status:** prototype v0.1. The lesson format, validator, backend API, lesson catalog, player and
+> renderers for all six structure types (array, variables, stack, queue, tree, graph) are ready.
 
 ## Contents
 
@@ -174,6 +174,13 @@ then click a card to open the lesson. A card shows the step you stopped on last 
 The player shows the data structures on the left, the code on the right with the current line highlighted,
 and an explanation of the step below. On a phone the code moves under the structures, and the explanation
 and buttons stay at the bottom of the screen.
+
+![BFS lesson: graph, queue and variables](docs/screenshots/player-graph.png)
+
+The legend above the structures explains every color. A highlighted element also gets a thick outline and
+bold text, so the lesson can be followed without telling colors apart; the palette is checked for color
+blindness and follows your system's light or dark theme. Labeled arrows (`i`, `j`, `mid`) point at
+elements, and a variable that has just changed is marked with a dot.
 
 | Key | Action |
 | --- | --- |
