@@ -1,60 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Рендереры — тестовая страница · OpenAlgos</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b5cad'/%3E%3C/svg%3E">
+  <title>OpenAlgos — проверка рендереров</title>
+  <!-- Те же стили, что в плеере: без них у ячеек и узлов нет размеров и цветов ролей -->
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/renderers.css">
   <link rel="stylesheet" href="../css/theme.css">
   <style>
-    .dev { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--oa-gap); max-width: 1400px; margin: 0 auto; padding: var(--oa-gap); }
-    .dev-form { display: flex; flex-direction: column; gap: 0.75rem; }
-    .dev-form label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.875rem; font-weight: 600; }
-    .dev-form textarea { min-height: 7rem; padding: 0.5rem; border: 1px solid var(--oa-border); border-radius: var(--oa-radius); background: var(--oa-surface); color: var(--oa-text); font: 0.85rem/1.4 var(--oa-mono); resize: vertical; }
-    .dev-form textarea.tall { min-height: 16rem; }
-    .dev-error { margin: 0; color: var(--oa-danger); font-size: 0.875rem; white-space: pre-wrap; }
-    @media (max-width: 767.98px) { .dev { grid-template-columns: minmax(0, 1fr); } }
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }
+    h1 { font-size: 20px; margin: 0 0 16px; }
+    .controls { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+    .row { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+    textarea { width: 420px; height: 240px; font-family: ui-monospace, monospace; font-size: 13px; }
+    #stage { flex: 1; min-width: 320px; min-height: 240px; border: 1px solid #ccc; border-radius: 6px; padding: 12px; }
+    #error { color: #b00020; white-space: pre-wrap; margin: 8px 0 0; }
+    #registered { color: #666; font-size: 13px; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="topbar-back" href="../index.html">← Каталог</a>
-    <div class="topbar-text">
-      <h1 class="topbar-title">Тестовая страница рендереров</h1>
-      <p class="topbar-meta">Вставьте состояние структуры в JSON: сцена справа перерисуется сразу. Для разработчиков, ученикам не нужна.</p>
+  <h1>Проверка рендереров</h1>
+
+  <div class="controls">
+    <label>Тип: <select id="type"></select></label>
+    <button id="draw" type="button">Нарисовать</button>
+    <span id="registered"></span>
+  </div>
+
+  <div class="row">
+    <div>
+      <textarea id="state" spellcheck="false"></textarea>
+      <p id="error"></p>
     </div>
-  </header>
+    <div id="stage"></div>
+  </div>
 
-  <main class="dev">
-    <form class="dev-form panel scene-panel" id="form">
-      <label>Тип структуры
-        <select id="type"></select>
-      </label>
-      <label>roles (как в уроке)
-        <textarea id="roles" spellcheck="false"></textarea>
-      </label>
-      <label>state на этом шаге
-        <textarea id="state" class="tall" spellcheck="false"></textarea>
-      </label>
-      <label>state на прошлом шаге (необязательно, для подсветки изменений)
-        <textarea id="prev" spellcheck="false"></textarea>
-      </label>
-      <p class="dev-error" id="error" role="alert"></p>
-    </form>
+  <script type="module">
+    import { get, list } from "../js/renderers/registry.js";
+    import "../js/renderers/index.js";
 
-    <section class="panel scene-panel" aria-label="Сцена">
-      <ul class="legend" id="legend" aria-label="Легенда цветов"></ul>
-      <div class="scene">
-        <section class="structure">
-          <h3 class="structure-label" id="label"></h3>
-          <div class="structure-body" id="body"></div>
-        </section>
-      </div>
-    </section>
-  </main>
+    const typeEl = document.getElementById("type");
+    const stateEl = document.getElementById("state");
+    const stageEl = document.getElementById("stage");
+    const errorEl = document.getElementById("error");
 
-  <script type="module" src="renderers.js"></script>
+    const types = list();
+    document.getElementById("registered").textContent =
+      types.length ? `зарегистрировано: ${types.join(", ")}` : "рендереров пока нет";
+    for (const t of types) typeEl.append(new Option(t, t));
+
+    stateEl.value = JSON.stringify(
+      { values: [5, 3, 8, 1], highlight: { compare: [0, 1] }, pointers: { j: 0 } },
+      null, 2
+    );
+
+    // Такой же ctx, какой рендереру даёт сцена плеера
+    const COLORS = { compare: "yellow", swap: "red", sorted: "green" };
+    const ctx = Object.freeze({
+      roleClass: (role) => `role-${COLORS[role] ?? "gray"}`,
+      roles: Object.freeze(Object.keys(COLORS)),
+    });
+
+    let instance = null;
+
+    document.getElementById("draw").addEventListener("click", () => {
+      errorEl.textContent = "";
+      const type = typeEl.value;
+      const renderer = get(type);
+      if (!renderer) {
+        errorEl.textContent = `Рендерер «${type}» не зарегистрирован`;
+        return;
+      }
+      let state;
+      try {
+        state = JSON.parse(stateEl.value);
+      } catch (err) {
+        errorEl.textContent = `JSON не разобран: ${err.message}`;
+        return;
+      }
+      instance?.destroy();
+      stageEl.replaceChildren();
+      instance = renderer.create(stageEl, { id: "test", type, label: type }, ctx);
+      instance.update(state, null);
+    });
+  </script>
 </body>
 </html>

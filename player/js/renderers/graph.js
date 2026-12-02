@@ -6,8 +6,11 @@
 // An edge key is "from-to"; in an undirected graph "A-B" and "B-A" are the same edge.
 
 import { register } from "./registry.js";
-import { emptyNote, formatValue, isObject, pointerIndex, roleIndex, roleText } from "./common.js";
-import { POINTER_LINE, canvas, fitFont, label, pointerLabels, round, s } from "./svg.js";
+import { circle, el, line, text } from "./svg.js";
+import {
+  POINTER_LINE, canvas, emptyNote, fitFont, formatValue, isObject, pointerIndex, pointerLabels, roleIndex, roleText, round,
+  svgLabel,
+} from "./common.js";
 
 const WIDTH = 640;
 const HEIGHT = 380;
@@ -16,14 +19,14 @@ const ARROW = 11; // arrowhead length
 const PAD = 14;
 
 register("graph", {
-  create(el, def, ctx) {
+  create(host, def, ctx) {
     return {
       update(state) {
         const nodes = Array.isArray(state?.nodes) ? state.nodes.filter(isObject) : [];
-        el.replaceChildren(nodes.length ? draw(nodes, state, def, ctx) : emptyNote(ctx));
+        host.replaceChildren(nodes.length ? draw(nodes, state, def, ctx) : emptyNote(ctx));
       },
       destroy() {
-        el.replaceChildren();
+        host.replaceChildren();
       },
     };
   },
@@ -47,10 +50,9 @@ function draw(nodes, state, def, ctx) {
   );
 
   const summary = nodes.map((n) => describeNode(n, rolesOf(n.id), ctx)).join("; ");
-  const svg = canvas(WIDTH, HEIGHT, `${def.label || def.id}: ${summary}`);
-  const edgeLayer = s("g", { className: "oa-edges" });
-  const nodeLayer = s("g", { className: "oa-nodes" });
-  const labelLayer = s("g", { className: "oa-labels" });
+  const edgeLayer = [];
+  const nodeLayer = [];
+  const labelLayer = [];
 
   for (const edge of edges) {
     const a = pos.get(String(edge.from));
@@ -59,7 +61,7 @@ function draw(nodes, state, def, ctx) {
 
     const key = `${edge.from}-${edge.to}`;
     const roles = directed ? rolesOf(key) : rolesOf(key, `${edge.to}-${edge.from}`);
-    const g = s("g", { className: "oa-edge-line", "data-key": key }, s("title", {}, describeEdge(edge, directed, roles, ctx)));
+    const g = el("g", { class: "oa-edge-line", "data-key": key }, [el("title", {}, [describeEdge(edge, directed, roles, ctx)])]);
     if (roles.length) {
       g.classList.add("oa-marked", ctx.roleClass(roles[0]));
       g.dataset.roles = roles.join(" ");
@@ -75,7 +77,7 @@ function draw(nodes, state, def, ctx) {
     const tip = { x: b.x - ux * R, y: b.y - uy * R };
     const end = directed ? { x: tip.x - ux * ARROW, y: tip.y - uy * ARROW } : tip;
 
-    g.append(s("line", { x1: round(start.x), y1: round(start.y), x2: round(end.x), y2: round(end.y) }));
+    g.append(line(round(start.x), round(start.y), round(end.x), round(end.y)));
     if (directed) {
       const w = ARROW * 0.55;
       const points = [
@@ -83,40 +85,43 @@ function draw(nodes, state, def, ctx) {
         [end.x - uy * w, end.y + ux * w],
         [end.x + uy * w, end.y - ux * w],
       ];
-      g.append(s("polygon", { className: "oa-arrow", points: points.map((p) => p.map(round).join(",")).join(" ") }));
+      g.append(el("polygon", { class: "oa-arrow", points: points.map((p) => p.map(round).join(",")).join(" ") }));
     }
-    edgeLayer.append(g);
+    edgeLayer.push(g);
 
     if (edge.weight !== undefined && edge.weight !== null) {
       // Beside the middle of the edge, on the side away from the line.
       const mx = (a.x + b.x) / 2 - uy * 11;
-      const my = (a.y + b.y) / 2 + ux * 11 + 4;
-      labelLayer.append(label(mx, my, formatValue(edge.weight), "oa-svg-weight"));
+      const my = (a.y + b.y) / 2 + ux * 11;
+      labelLayer.push(svgLabel(formatValue(edge.weight), mx, my, "oa-svg-weight"));
     }
   }
 
   for (const node of nodes) {
     const p = pos.get(String(node.id));
     const roles = rolesOf(node.id);
-    const text = formatValue(node.label ?? node.id);
-    const g = s(
-      "g",
-      { className: "oa-node", "data-key": String(node.id) },
-      s("title", {}, describeNode(node, roles, ctx)),
-      s("circle", { cx: round(p.x), cy: round(p.y), r: R }),
-      s("text", { x: round(p.x), y: round(p.y), "font-size": fitFont(text, R) }, text),
-    );
+    const name = formatValue(node.label ?? node.id);
+    const g = el("g", { class: "oa-node", "data-key": String(node.id) }, [
+      el("title", {}, [describeNode(node, roles, ctx)]),
+      circle(round(p.x), round(p.y), R),
+      text(name, round(p.x), round(p.y), { "font-size": fitFont(name, R) }),
+    ]);
     if (roles.length) {
       g.classList.add("oa-marked", ctx.roleClass(roles[0]));
       g.dataset.roles = roles.join(" ");
     }
-    nodeLayer.append(g);
+    nodeLayer.push(g);
 
     const names = pointersAt(node.id);
-    if (names.length) labelLayer.append(...pointerLabels(p.x, p.y - R - 6, names));
+    if (names.length) labelLayer.push(...pointerLabels(p.x, p.y - R - 6, names));
   }
 
-  svg.append(edgeLayer, nodeLayer, labelLayer);
+  const svg = canvas(WIDTH, HEIGHT, `${def.label || def.id}: ${summary}`);
+  svg.append(
+    el("g", { class: "oa-edges" }, edgeLayer),
+    el("g", { class: "oa-nodes" }, nodeLayer),
+    el("g", { class: "oa-labels" }, labelLayer),
+  );
   return svg;
 }
 

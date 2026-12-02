@@ -1,57 +1,61 @@
-// SVG helpers for the tree and graph renderers.
+// player/js/renderers/svg.js
+//
+// Маленькие помощники для рисования SVG. Их используют все рендереры,
+// чтобы не повторять document.createElementNS в каждом файле.
+// Модуль ничего не импортирует и ничего не знает о плеере.
 
 const NS = "http://www.w3.org/2000/svg";
 
-/** Create an SVG element: s("circle", { cx: 10, cy: 10, r: 5 }, child, …). */
-export function s(tag, attrs = {}, ...children) {
+/**
+ * Создать SVG-элемент.
+ * @param {string} tag - имя тега, например "rect" или "text"
+ * @param {Object} [attrs] - атрибуты элемента; null и undefined пропускаются
+ * @param {Array} [children] - дочерние узлы
+ */
+export function el(tag, attrs = {}, children = []) {
   const node = document.createElementNS(NS, tag);
-  for (const [key, value] of Object.entries(attrs)) {
-    if (value === undefined || value === null || value === false) continue;
-    if (key === "className") node.setAttribute("class", value);
-    else node.setAttribute(key, String(value));
+  for (const [name, value] of Object.entries(attrs)) {
+    if (value === null || value === undefined) continue;
+    node.setAttribute(name, String(value));
   }
-  node.append(...children.flat().filter((c) => c !== null && c !== undefined && c !== false));
+  node.append(...children);
   return node;
 }
 
 /**
- * The root <svg> of a drawing `width` × `height` units. It is drawn at its natural size and shrinks
- * with the panel (max-width: 100% in renderers.css), so it never needs horizontal scrolling.
+ * Корневой <svg>. viewBox задаёт свою систему координат, поэтому рендерер
+ * рисует в удобных числах, а preserveAspectRatio держит рисунок по центру
+ * при любом размере блока на странице.
  */
-export function canvas(width, height, label) {
-  return s("svg", {
-    className: "oa-svg",
-    viewBox: `0 0 ${round(width)} ${round(height)}`,
-    width: round(width),
-    height: round(height),
-    role: "img",
-    "aria-label": label,
+export function root(width, height, attrs = {}) {
+  return el("svg", {
+    viewBox: `0 0 ${width} ${height}`,
+    preserveAspectRatio: "xMidYMid meet",
+    ...attrs,
   });
 }
 
-/** A text label with a halo in the background color, readable on top of lines. */
-export function label(x, y, text, className = "oa-svg-label") {
-  return s("text", { className, x: round(x), y: round(y), "text-anchor": "middle" }, text);
+/** Текст, выровненный по центру и по горизонтали, и по вертикали. */
+export function text(value, x, y, attrs = {}) {
+  return el("text", {
+    x, y,
+    "text-anchor": "middle",
+    "dominant-baseline": "middle",
+    ...attrs,
+  }, [document.createTextNode(String(value))]);
 }
 
-/** Pointer names stacked above a point; the lowest one ends with an arrow. */
-export function pointerLabels(x, top, names) {
-  return names.map((name, i) =>
-    label(x, top - (names.length - 1 - i) * POINTER_LINE, i === names.length - 1 ? `${name} ↓` : name, "oa-svg-ptr"),
-  );
+/** Прямоугольник со скруглением: ячейка массива, элемент стека или очереди. */
+export function box(x, y, w, h, attrs = {}) {
+  return el("rect", { x, y, width: w, height: h, rx: 4, ...attrs });
 }
 
-/** Height of one pointer label line, in drawing units. */
-export const POINTER_LINE = 16;
-
-/** Font size that keeps `text` inside a circle of radius r. */
-export function fitFont(text, r) {
-  const len = String(text).length;
-  if (len <= 2) return 15;
-  if (len === 3) return 13;
-  return Math.max(9, Math.floor((r * 2.6) / len));
+/** Прямая линия: ребро дерева или графа. */
+export function line(x1, y1, x2, y2, attrs = {}) {
+  return el("line", { x1, y1, x2, y2, ...attrs });
 }
 
-export function round(n) {
-  return Math.round(n * 10) / 10;
+/** Кружок: узел дерева или графа. */
+export function circle(cx, cy, r, attrs = {}) {
+  return el("circle", { cx, cy, r, ...attrs });
 }

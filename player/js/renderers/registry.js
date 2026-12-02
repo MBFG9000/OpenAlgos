@@ -1,22 +1,19 @@
-// Registry of structure renderers: one renderer per structure type.
+// player/js/renderers/registry.js
 //
-// Renderers import nothing from core/ or views/. Each renderer file registers itself:
-//
-//   import { register } from "./registry.js";
-//   register("array", {
-//     create(el, def, ctx) {
-//       return { update(state, prevState) { … }, destroy() { el.replaceChildren(); } };
-//     },
-//   });
-//
-// The scene (views/scene-view.js) receives `get` from main.js and never imports this file.
+// Реестр рендереров. Каждый рендерер регистрирует себя сам при импорте,
+// поэтому добавить новый тип структуры = добавить файл и одну строку в index.js.
+// Реестр не знает ни о плеере, ни о конкретных типах структур.
 
 const renderers = new Map();
 
-/** Register a renderer for a structure type. A second renderer for the same type is refused. */
+/**
+ * Зарегистрировать рендерер для типа структуры.
+ * @param {string} type - значение lesson.structures[].type, например "array"
+ * @param {{create: Function}} renderer - объект с методом create(el, def, ctx)
+ */
 export function register(type, renderer) {
   if (typeof type !== "string" || type === "") {
-    console.error("OpenAlgos: register() needs the type name as a string", type);
+    console.error("OpenAlgos: register() ожидает непустую строку с типом, получено:", type);
     return;
   }
   if (!renderer || typeof renderer.create !== "function") {
@@ -24,18 +21,18 @@ export function register(type, renderer) {
     return;
   }
   if (renderers.has(type)) {
-    console.error(`OpenAlgos: тип «${type}» уже зарегистрирован, второй рендерер пропущен`);
+    console.error(`OpenAlgos: рендерер «${type}» уже зарегистрирован, повторная регистрация пропущена`);
     return;
   }
   renderers.set(type, renderer);
 }
 
-/** The renderer for `type`, or null if there is none. */
+/** Рендерер для типа, либо undefined — тогда сцена покажет плашку «тип не поддерживается». */
 export function get(type) {
-  return renderers.get(type) ?? null;
+  return renderers.get(type);
 }
 
-/** Registered type names, in registration order. */
+/** Список зарегистрированных типов. Нужен тестовой странице и отладке. */
 export function list() {
   return [...renderers.keys()];
 }

@@ -1,5 +1,7 @@
-// Loads every renderer; each file registers its type in registry.js.
-// To add a structure type, create renderers/<type>.js and import it here.
+// player/js/renderers/index.js
+//
+// Один импорт на каждый рендерер: файл при загрузке сам вызывает register().
+// Добавил новый тип структуры — добавь сюда строку, и он появится в плеере.
 
 import "./array.js";
 import "./variables.js";

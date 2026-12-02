@@ -1,4 +1,5 @@
 // Helpers shared by the renderers: element creation, roles, pointers, values and captions.
+// SVG elements themselves are created with svg.js; the SVG part below only adds labels on top of it.
 //
 // ctx comes from the scene (views/scene-view.js):
 //   ctx.roleClass(role)  CSS class of the role's color, e.g. "role-yellow"
@@ -6,6 +7,8 @@
 //   ctx.roleLabel(role)  the role's label for the legend, e.g. "Сравниваем"   (optional)
 //   ctx.locale           language of the lesson: "ru", "kk" or "en"           (optional)
 // The optional fields have fallbacks, so a renderer also works with a minimal ctx.
+
+import { root, text } from "./svg.js";
 
 const CAPTIONS = {
   ru: { empty: "пусто", top: "вершина", front: "начало", back: "конец", changed: "изменилась" },
@@ -138,4 +141,47 @@ function edgeCaption(i, last, ctx) {
 
 export function isObject(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+// ---------- SVG (tree, graph) ----------
+
+/** Height of one pointer label line, in drawing units. */
+export const POINTER_LINE = 16;
+
+/**
+ * The root <svg> of a drawing `width` × `height` units, with a text alternative. It is drawn at its
+ * natural size and shrinks with the panel (max-width: 100% in renderers.css), so a small tree is not
+ * blown up to the full width and a large one never needs horizontal scrolling.
+ */
+export function canvas(width, height, label) {
+  const w = round(width);
+  const h = round(height);
+  return root(w, h, { class: "oa-svg", width: w, height: h, role: "img", "aria-label": label });
+}
+
+/** Pointer names stacked above a point (`bottom` is the baseline of the lowest one, which gets the arrow). */
+export function pointerLabels(x, bottom, names) {
+  return names.map((name, i) =>
+    text(i === names.length - 1 ? `${name} ↓` : name, round(x), round(bottom - (names.length - 1 - i) * POINTER_LINE), {
+      class: "oa-svg-ptr",
+      "dominant-baseline": "auto",
+    }),
+  );
+}
+
+/** A small label (edge weight) centred on x, y, with a halo so it stays readable on top of lines. */
+export function svgLabel(value, x, y, className) {
+  return text(value, round(x), round(y), { class: className });
+}
+
+/** Font size that keeps `value` inside a circle of radius r. */
+export function fitFont(value, r) {
+  const len = String(value).length;
+  if (len <= 2) return 15;
+  if (len === 3) return 13;
+  return Math.max(9, Math.floor((r * 2.6) / len));
+}
+
+export function round(n) {
+  return Math.round(n * 10) / 10;
 }

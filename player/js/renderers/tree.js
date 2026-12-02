@@ -4,8 +4,10 @@
 // state: { root, nodes: [{ id, value, left, right }], highlight: { role: [id…] }, pointers: { name: id } }
 
 import { register } from "./registry.js";
-import { emptyNote, formatValue, isObject, pointerIndex, roleIndex, roleText } from "./common.js";
-import { POINTER_LINE, canvas, fitFont, pointerLabels, round, s } from "./svg.js";
+import { circle, el, line, text } from "./svg.js";
+import {
+  POINTER_LINE, canvas, emptyNote, fitFont, formatValue, isObject, pointerIndex, pointerLabels, roleIndex, roleText, round,
+} from "./common.js";
 
 const R = 19; // node radius
 const STEP_X = 46; // distance between neighbours in in-order
@@ -13,14 +15,14 @@ const STEP_Y = 66; // distance between levels
 const PAD = 12;
 
 register("tree", {
-  create(el, def, ctx) {
+  create(host, def, ctx) {
     return {
       update(state) {
         const layout = layOut(state);
-        el.replaceChildren(layout.order.length ? draw(layout, state, def, ctx) : emptyNote(ctx));
+        host.replaceChildren(layout.order.length ? draw(layout, state, def, ctx) : emptyNote(ctx));
       },
       destroy() {
-        el.replaceChildren();
+        host.replaceChildren();
       },
     };
   },
@@ -47,10 +49,10 @@ function layOut(state) {
   };
   walk(state?.root, 0);
 
-  return { order, depth, byId };
+  return { order, depth };
 }
 
-function draw({ order, depth, byId }, state, def, ctx) {
+function draw({ order, depth }, state, def, ctx) {
   const rolesOf = roleIndex(state?.highlight, ctx);
   const pointersAt = pointerIndex(state?.pointers);
 
@@ -66,41 +68,41 @@ function draw({ order, depth, byId }, state, def, ctx) {
   const width = PAD * 2 + R * 2 + (order.length - 1) * STEP_X;
   const height = top + maxDepth * STEP_Y + R + PAD;
   const summary = order.map((n) => describe(n, rolesOf(n.id), ctx)).join("; ");
-  const svg = canvas(width, height, `${def.label || def.id}: ${summary}`);
 
-  const edges = s("g", { className: "oa-edges" });
-  const nodes = s("g", { className: "oa-nodes" });
-  const labels = s("g", { className: "oa-labels" });
+  const edges = [];
+  const nodes = [];
+  const labels = [];
 
   for (const node of order) {
     const p = pos.get(String(node.id));
     for (const child of [node.left, node.right]) {
       const c = child === null || child === undefined ? null : pos.get(String(child));
-      if (c && byId.has(String(child))) {
-        edges.append(s("line", { className: "oa-link", x1: p.x, y1: p.y, x2: round(c.x), y2: round(c.y) }));
-      }
+      if (c) edges.push(line(round(p.x), round(p.y), round(c.x), round(c.y), { class: "oa-link" }));
     }
 
     const roles = rolesOf(node.id);
-    const text = formatValue(node.value);
-    const g = s(
-      "g",
-      { className: "oa-node", "data-key": String(node.id) },
-      s("title", {}, describe(node, roles, ctx)),
-      s("circle", { cx: round(p.x), cy: round(p.y), r: R }),
-      s("text", { x: round(p.x), y: round(p.y), "font-size": fitFont(text, R) }, text),
-    );
+    const value = formatValue(node.value);
+    const g = el("g", { class: "oa-node", "data-key": String(node.id) }, [
+      el("title", {}, [describe(node, roles, ctx)]),
+      circle(round(p.x), round(p.y), R),
+      text(value, round(p.x), round(p.y), { "font-size": fitFont(value, R) }),
+    ]);
     if (roles.length) {
       g.classList.add("oa-marked", ctx.roleClass(roles[0]));
       g.dataset.roles = roles.join(" ");
     }
-    nodes.append(g);
+    nodes.push(g);
 
     const names = pointersAt(node.id);
-    if (names.length) labels.append(...pointerLabels(p.x, p.y - R - 6, names));
+    if (names.length) labels.push(...pointerLabels(p.x, p.y - R - 6, names));
   }
 
-  svg.append(edges, nodes, labels);
+  const svg = canvas(width, height, `${def.label || def.id}: ${summary}`);
+  svg.append(
+    el("g", { class: "oa-edges" }, edges),
+    el("g", { class: "oa-nodes" }, nodes),
+    el("g", { class: "oa-labels" }, labels),
+  );
   return svg;
 }
 
