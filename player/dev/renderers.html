@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAlgos — проверка рендереров</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }
+    h1 { font-size: 20px; margin: 0 0 16px; }
+    .controls { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+    .row { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+    textarea { width: 420px; height: 240px; font-family: ui-monospace, monospace; font-size: 13px; }
+    #stage { flex: 1; min-width: 320px; min-height: 240px; border: 1px solid #ccc; border-radius: 6px; padding: 12px; }
+    #error { color: #b00020; white-space: pre-wrap; margin: 8px 0 0; }
+    #registered { color: #666; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>Проверка рендереров</h1>
+
+  <div class="controls">
+    <label>Тип: <select id="type"></select></label>
+    <button id="draw" type="button">Нарисовать</button>
+    <span id="registered"></span>
+  </div>
+
+  <div class="row">
+    <div>
+      <textarea id="state" spellcheck="false"></textarea>
+      <p id="error"></p>
+    </div>
+    <div id="stage"></div>
+  </div>
+
+  <script type="module">
+    import { get, list } from "../js/renderers/registry.js";
+    import "../js/renderers/index.js";
+
+    const typeEl = document.getElementById("type");
+    const stateEl = document.getElementById("state");
+    const stageEl = document.getElementById("stage");
+    const errorEl = document.getElementById("error");
+
+    const types = list();
+    document.getElementById("registered").textContent =
+      types.length ? `зарегистрировано: ${types.join(", ")}` : "рендереров пока нет";
+    for (const t of types) typeEl.append(new Option(t, t));
+
+    stateEl.value = JSON.stringify(
+      { values: [5, 3, 8, 1], highlight: { compare: [0, 1] }, pointers: { j: 0 } },
+      null, 2
+    );
+
+    // Такой же ctx, какой рендереру даёт сцена плеера
+    const COLORS = { compare: "yellow", swap: "red", sorted: "green" };
+    const ctx = Object.freeze({
+      roleClass: (role) => `role-${COLORS[role] ?? "gray"}`,
+      roles: Object.freeze(Object.keys(COLORS)),
+    });
+
+    let instance = null;
+
+    document.getElementById("draw").addEventListener("click", () => {
+      errorEl.textContent = "";
+      const type = typeEl.value;
+      const renderer = get(type);
+      if (!renderer) {
+        errorEl.textContent = `Рендерер «${type}» не зарегистрирован`;
+        return;
+      }
+      let state;
+      try {
+        state = JSON.parse(stateEl.value);
+      } catch (err) {
+        errorEl.textContent = `JSON не разобран: ${err.message}`;
+        return;
+      }
+      instance?.destroy();
+      stageEl.replaceChildren();
+      instance = renderer.create(stageEl, { id: "test", type, label: type }, ctx);
+      instance.update(state, null);
+    });
+  </script>
+</body>
+</html>
