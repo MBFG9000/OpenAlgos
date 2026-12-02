@@ -80,3 +80,19 @@ def test_index_check_catches_missing_lesson(tmp_path):
     entries = build_index.build_index(tmp_path)
     assert [e["id"] for e in entries] == ["all-types"]
     assert set(entries[0]) == {"id", "title", "description", "topic", "difficulty", "locale"}
+
+
+def test_help_prints_usage(capsys):
+    with pytest.raises(SystemExit) as exit_info:
+        validate.main(["--help"])
+    assert exit_info.value.code == 0
+    assert "usage:" in capsys.readouterr().out
+
+
+def test_missing_file_is_reported_without_traceback(capsys):
+    assert validate.main(["nope.json"]) == 1
+    assert "nope.json: файл не найден" in capsys.readouterr().out
+
+
+def test_directory_is_not_a_lesson(tmp_path):
+    assert validate.validate_file(tmp_path) == [f"{tmp_path}: это не файл"]
