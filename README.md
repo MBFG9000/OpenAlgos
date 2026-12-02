@@ -103,7 +103,11 @@ convenience; the project can be mirrored to GitLab, Codeberg or a school server 
 
 ## Quick Start
 
-You need **Python 3.12** and Git. Clone the repository first:
+**Online, nothing to install:** <https://mbfg9000.github.io/OpenAlgos/player/>. GitHub Actions publishes
+the player and the lessons to GitHub Pages after every merge into `main`
+([`.github/workflows/pages.yml`](.github/workflows/pages.yml)), and only if all lessons pass validation.
+
+To run it on your own computer you need **Python 3.12** and Git. Clone the repository first:
 
 ```bash
 git clone https://github.com/MBFG9000/OpenAlgos.git
