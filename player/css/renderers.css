@@ -1,0 +1,279 @@
+/*
+ * OpenAlgos: how the structure renderers (js/renderers/) look.
+ * Sizes and shapes only; colors come from theme.css (--oa-* and --role-color / --role-fill).
+ */
+
+/* ---------- Shared: cells, highlighted elements, empty structures ---------- */
+
+.oa-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--oa-cell-border);
+  border-radius: 6px;
+  background: var(--oa-surface);
+  font-family: var(--oa-mono);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A highlighted element: fill + thick outline + bold, so the mark does not rely on color alone. */
+.oa-cell.oa-marked,
+.oa-var-value.oa-marked {
+  border-color: var(--role-color);
+  background: var(--role-fill);
+  box-shadow: inset 0 0 0 2px var(--role-color);
+  font-weight: 700;
+}
+
+.oa-empty {
+  display: inline-block;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  border: 1px dashed var(--oa-cell-border);
+  border-radius: 6px;
+  color: var(--oa-muted);
+  font-style: italic;
+}
+
+/* ---------- array, queue: a row of cells ---------- */
+
+/*
+ * Cells are 2.75rem wide when there is room and shrink down to their value's width when there is
+ * not, so 20 cells fit the scene on a laptop and 10 fit a phone. Only then does the row scroll.
+ */
+.oa-row {
+  display: flex;
+  align-items: flex-end; /* cells line up even when one has several pointers above it */
+  gap: 2px;
+  margin: 0;
+  padding: 0 0.5rem 0.25rem; /* room for a pointer name wider than the first or last cell */
+  list-style: none;
+}
+
+.oa-col {
+  display: flex;
+  flex: 0 1 2.75rem;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.oa-row .oa-cell {
+  min-width: 0;
+  padding: 0 0.15rem;
+  font-size: 0.95rem;
+}
+
+/* Pointer names may be wider than a narrow cell: they do not widen it and spill over evenly. */
+.oa-ptrs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  contain: inline-size;
+  font-family: var(--oa-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Two pointers on one cell stand one above the other, with one arrow under them. */
+.oa-ptrs:not(:empty)::after {
+  content: "↓";
+}
+
+.oa-col > .oa-idx,
+.oa-col > .oa-edge {
+  text-align: center;
+}
+
+.oa-idx,
+.oa-edge {
+  color: var(--oa-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.oa-idx {
+  font-family: var(--oa-mono);
+}
+
+.oa-edge {
+  min-height: 1.5em;
+  white-space: nowrap;
+}
+
+/* ---------- stack: a vertical pile, top first ---------- */
+
+.oa-stack {
+  display: inline-grid;
+  grid-template-columns: minmax(3.5rem, max-content) auto;
+  align-items: center;
+  gap: 4px 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.oa-stack-item {
+  display: contents;
+}
+
+.oa-stack .oa-cell {
+  width: 100%;
+}
+
+/* The bottom of the stack */
+.oa-stack::after {
+  content: "";
+  grid-column: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--oa-cell-border);
+}
+
+.oa-stack-note {
+  color: var(--oa-muted);
+  font-family: var(--oa-mono);
+  font-size: 0.8rem;
+  white-space: pre;
+}
+
+/* ---------- variables: "name = value" ---------- */
+
+.oa-vars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.oa-var {
+  display: inline-flex;
+  border: 1px solid var(--oa-cell-border);
+  border-radius: 6px;
+  overflow: hidden;
+  font-family: var(--oa-mono);
+  font-size: 0.95rem;
+}
+
+.oa-var-name {
+  padding: 0.3rem 0.5rem;
+  border-right: 1px solid var(--oa-cell-border);
+  background: var(--oa-bg);
+  color: var(--oa-muted);
+}
+
+.oa-var-value {
+  min-width: 2.5rem;
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+  background: var(--oa-surface);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Changed since the previous step: tinted, bold and marked with a dot, not by color alone. */
+.oa-var-value.oa-changed {
+  background: var(--oa-changed-bg);
+  font-weight: 700;
+}
+
+.oa-var-value.oa-changed::before {
+  content: "● ";
+  color: var(--oa-changed-mark);
+  font-size: 0.7em;
+  vertical-align: 0.15em;
+}
+
+/* A role fill wins over the "changed" tint. */
+.oa-var-value.oa-changed.oa-marked {
+  background: var(--role-fill);
+}
+
+/* ---------- tree, graph: SVG ---------- */
+
+.oa-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.oa-link,
+.oa-edge-line line {
+  stroke: var(--oa-edge);
+  stroke-width: 2;
+}
+
+.oa-arrow {
+  fill: var(--oa-edge);
+}
+
+.oa-edge-line.oa-marked line {
+  stroke: var(--role-color);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.oa-edge-line.oa-marked .oa-arrow {
+  fill: var(--role-color);
+}
+
+.oa-node circle {
+  fill: var(--oa-surface);
+  stroke: var(--oa-text);
+  stroke-width: 1.5;
+}
+
+.oa-node.oa-marked circle {
+  fill: var(--role-fill);
+  stroke: var(--role-color);
+  stroke-width: 4;
+}
+
+.oa-node text {
+  fill: var(--oa-text);
+  font-family: var(--oa-mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.oa-node.oa-marked text {
+  font-weight: 700;
+}
+
+/* Labels on top of lines get a halo in the panel color. */
+.oa-svg-ptr,
+.oa-svg-weight {
+  fill: var(--oa-text);
+  font-family: var(--oa-mono);
+  font-size: 13px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--oa-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.oa-svg-weight {
+  fill: var(--oa-muted);
+}
+
+/* ---------- Motion: only when the user has not asked to reduce it ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .oa-var-value.oa-changed {
+    animation: oa-changed 0.9s ease-out;
+  }
+
+  @keyframes oa-changed {
+    from {
+      box-shadow: inset 0 0 0 3px var(--oa-changed-mark);
+    }
+  }
+}

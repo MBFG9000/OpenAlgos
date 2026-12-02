@@ -1,0 +1,106 @@
+/*
+ * OpenAlgos: colors, light and dark theme, role palette.
+ *
+ * Loads after layout.css and overrides its neutral --oa-* defaults.
+ * Lessons never contain hex codes: a role names one of six palette colors
+ * (gray, blue, green, yellow, red, purple), and .role-<color> below turns it into
+ *   --role-color  outline, swatch, highlighted edge   (≥ 3:1 against the panel)
+ *   --role-fill   background of a highlighted element (text on it ≥ 4.5:1)
+ *
+ * The six colors are chosen to stay apart for people with color vision deficiencies, not only
+ * by hue but by lightness: under simulated deuteranopia and protanopia (Machado 2009) every fill
+ * pair differs by at least 13 ΔE in the light theme and 14 in the dark one, so "yellow" and "red"
+ * in bubble sort or "gray" and "green" in binary search do not merge. Color is never the only cue:
+ * highlighted elements also get a thick outline and bold text, and the legend names every role.
+ *
+ * Contrast (WCAG formula, as in WebAIM Contrast Checker), light / dark theme:
+ *   text on every role fill ≥ 8:1 / ≥ 6.9:1, role outline on the panel ≥ 4.9:1 / ≥ 5.5:1,
+ *   muted text ≥ 6:1 / ≥ 6.8:1, edges and cell borders ≥ 3.7:1 / ≥ 3.8:1.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  --oa-bg: #f6f7f9;
+  --oa-surface: #ffffff;
+  --oa-text: #1b1f24;
+  --oa-muted: #57606a;
+  --oa-border: #d0d7de;
+  --oa-accent: #0b5cad;
+  --oa-accent-text: #ffffff;
+  --oa-focus: #0b5cad;
+  --oa-danger: #b3261e;
+  --oa-code-bg: #ffffff;
+  --oa-line-current-bg: #fff3c4;
+  --oa-line-current-mark: #8a5a00;
+  --oa-overlay: rgb(11 92 173 / 0.88);
+
+  /* Structures */
+  --oa-cell-border: #7d8590;
+  --oa-edge: #7d8590;
+  --oa-changed-bg: #e6f0ff;
+  --oa-changed-mark: #0b5cad;
+
+  /* Role palette: outline / fill */
+  --oa-gray: #4b5258;
+  --oa-gray-fill: #b9bfc5;
+  --oa-blue: #1a4fa0;
+  --oa-blue-fill: #7db9f5;
+  --oa-green: #1e7f4b;
+  --oa-green-fill: #a6ebcf;
+  --oa-yellow: #876f00;
+  --oa-yellow-fill: #f3e88a;
+  --oa-red: #9c1d0a;
+  --oa-red-fill: #f4a185;
+  --oa-purple: #9b2fc2;
+  --oa-purple-fill: #efd0f5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --oa-bg: #0f1318;
+    --oa-surface: #171c22;
+    --oa-text: #e6edf3;
+    --oa-muted: #9aa5b1;
+    --oa-border: #343c46;
+    --oa-accent: #5aa9ff;
+    --oa-accent-text: #0f1318;
+    --oa-focus: #8cc4ff;
+    --oa-danger: #ff8a80;
+    --oa-code-bg: #12161b;
+    --oa-line-current-bg: #3a3000;
+    --oa-line-current-mark: #f2c94c;
+    --oa-overlay: rgb(20 80 150 / 0.9);
+
+    --oa-cell-border: #6e7781;
+    --oa-edge: #6e7781;
+    --oa-changed-bg: #13304f;
+    --oa-changed-mark: #8cc4ff;
+
+    --oa-gray: #8e9399;
+    --oa-gray-fill: #26292c;
+    --oa-blue: #3d9bf5;
+    --oa-blue-fill: #0f3a6e;
+    --oa-green: #7fe8b8;
+    --oa-green-fill: #0f5444;
+    --oa-yellow: #f2d73f;
+    --oa-yellow-fill: #5a5000;
+    --oa-red: #f06a2e;
+    --oa-red-fill: #4a1806;
+    --oa-purple: #e7a6ee;
+    --oa-purple-fill: #5b1d8f;
+  }
+}
+
+.role-gray   { --role-color: var(--oa-gray);   --role-fill: var(--oa-gray-fill); }
+.role-blue   { --role-color: var(--oa-blue);   --role-fill: var(--oa-blue-fill); }
+.role-green  { --role-color: var(--oa-green);  --role-fill: var(--oa-green-fill); }
+.role-yellow { --role-color: var(--oa-yellow); --role-fill: var(--oa-yellow-fill); }
+.role-red    { --role-color: var(--oa-red);    --role-fill: var(--oa-red-fill); }
+.role-purple { --role-color: var(--oa-purple); --role-fill: var(--oa-purple-fill); }
+
+/* Legend swatches look like highlighted cells: fill with a thick outline in the role color. */
+.legend-swatch[class*="role-"] {
+  background: var(--role-fill);
+  border: 3px solid var(--role-color);
+}
