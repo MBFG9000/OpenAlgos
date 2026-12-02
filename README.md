@@ -1,5 +1,7 @@
 # OpenAlgos
 
+[![CI](https://github.com/MBFG9000/OpenAlgos/actions/workflows/ci.yml/badge.svg)](https://github.com/MBFG9000/OpenAlgos/actions/workflows/ci.yml) [![Code license: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+
 OpenAlgos is a free, open-source tool for learning algorithms and data structures.
 Each lesson is a plain JSON file that holds the algorithm's code, the data structures it works on,
 and a list of steps. A visual web interface plays the lesson step by step: the current line of code
@@ -9,7 +11,7 @@ Anyone can write a new lesson by adding a JSON file, so teachers and students ca
 their own courses without programming the interface.
 
 > **Status:** prototype in progress (v0.1). The lesson format, validator, backend API, lesson catalog and
-> player are ready; the structure renderers (array, stack, tree, graph…) are being built.
+> player are ready. The player includes renderers for arrays, variables, stacks, queues, trees and graphs.
 
 ## Contents
 
@@ -22,6 +24,7 @@ their own courses without programming the interface.
 - [Privacy and Security](#privacy-and-security)
 - [Contributing](#contributing)
 - [Team](#team)
+- [AI usage](#ai-usage)
 - [License](#license)
 - [Roadmap](#roadmap)
 
@@ -37,6 +40,8 @@ OpenAlgos supports the UN Sustainable Development Goals:
 - **SDG 4: Quality Education**, target **4.4**: more youth and adults with technical and ICT skills.
 - Target **4.1**: inclusive and equitable education. Lessons are free, and because they are plain files,
   they can be translated into any language.
+
+Documented JSON, attribution for translated lessons and account-free local hosting support digital public goods principles. See our [comparison of four teaching tools](docs/market.md).
 
 ## How It Works
 
@@ -226,8 +231,7 @@ For a full check of a lesson, run `python scripts/validate.py my-lesson.json`.
 - If accounts are ever added (for example, for teachers to follow a class), we will store only an email
   and a hashed password, use HTTPS only, let users export or delete their data, and publish a privacy
   policy before release.
-- To report a security problem, please do **not** open a public issue: contact the project lead
-  [@MBFG9000](https://github.com/MBFG9000) privately on GitHub.
+- Follow the [security reporting policy](SECURITY.md) to share security concerns privately.
 
 ## Contributing
 
@@ -236,19 +240,25 @@ started. Everyone taking part must follow our [Code of Conduct](CODE_OF_CONDUCT.
 
 ## Team
 
-OpenAlgos is owned and maintained by the **OpenAlgos student team**. The team has five roles:
+| Role | Contributor | Work |
+| --- | --- | --- |
+| 1 | Dastan (@OpabekDastan) | Lesson schema, validator, catalog index, backend and tests |
+| 2 | Mirkhat Kuljatayev (@MBFG9000) | Player, catalog, progress and deployment |
+| 3 | Birzhan Orynbasar (@birzhaaan) | Renderers, theme and accessibility |
+| 4 | Daryn (@darneo) | Lesson builder, sample content and Kazakh translation |
+| 5 | Asem Damirova (@asss7) | CI, dependency updates, community templates and market comparison |
 
-- Team lead: backend, repository and CI/CD
-- Frontend: visual lesson player
-- Lesson format, validation and tests
-- Lesson content and documentation
-- Community, Code of Conduct, privacy and DPG/SDG research
+## AI usage
+
+Claude assisted with the architecture, division of work and project guide. Codex assisted with repository configuration, market research and documentation for role 5. The comparison links its sources, and the automated checks run on GitHub. Contributors can add their own disclosures here.
 
 ## License
 
 - **Code:** [MIT License](LICENSE), Copyright (c) 2026 OpenAlgos Team.
 - **Lessons** (lesson JSON files and their texts): [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
   You may share and adapt them for any purpose, as long as you credit the authors.
+
+MIT permits reuse and modification of the software. CC BY 4.0 lets teachers adapt and translate lessons while crediting their authors.
 
 By contributing, you agree that your code is licensed under MIT and your lessons under CC BY 4.0
 (see [CONTRIBUTING.md](CONTRIBUTING.md#licensing-of-contributions)).
