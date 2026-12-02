@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Рендереры — тестовая страница · OpenAlgos</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b5cad'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/renderers.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <style>
+    .dev { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--oa-gap); max-width: 1400px; margin: 0 auto; padding: var(--oa-gap); }
+    .dev-form { display: flex; flex-direction: column; gap: 0.75rem; }
+    .dev-form label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.875rem; font-weight: 600; }
+    .dev-form textarea { min-height: 7rem; padding: 0.5rem; border: 1px solid var(--oa-border); border-radius: var(--oa-radius); background: var(--oa-surface); color: var(--oa-text); font: 0.85rem/1.4 var(--oa-mono); resize: vertical; }
+    .dev-form textarea.tall { min-height: 16rem; }
+    .dev-error { margin: 0; color: var(--oa-danger); font-size: 0.875rem; white-space: pre-wrap; }
+    @media (max-width: 767.98px) { .dev { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-back" href="../index.html">← Каталог</a>
+    <div class="topbar-text">
+      <h1 class="topbar-title">Тестовая страница рендереров</h1>
+      <p class="topbar-meta">Вставьте состояние структуры в JSON: сцена справа перерисуется сразу. Для разработчиков, ученикам не нужна.</p>
+    </div>
+  </header>
+
+  <main class="dev">
+    <form class="dev-form panel scene-panel" id="form">
+      <label>Тип структуры
+        <select id="type"></select>
+      </label>
+      <label>roles (как в уроке)
+        <textarea id="roles" spellcheck="false"></textarea>
+      </label>
+      <label>state на этом шаге
+        <textarea id="state" class="tall" spellcheck="false"></textarea>
+      </label>
+      <label>state на прошлом шаге (необязательно, для подсветки изменений)
+        <textarea id="prev" spellcheck="false"></textarea>
+      </label>
+      <p class="dev-error" id="error" role="alert"></p>
+    </form>
+
+    <section class="panel scene-panel" aria-label="Сцена">
+      <ul class="legend" id="legend" aria-label="Легенда цветов"></ul>
+      <div class="scene">
+        <section class="structure">
+          <h3 class="structure-label" id="label"></h3>
+          <div class="structure-body" id="body"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="renderers.js"></script>
+</body>
+</html>
