@@ -7,14 +7,21 @@
 //   renderer.create(el, def, ctx) -> { update(state, prevState), destroy() }
 //   ctx.roleClass(role)  CSS class of the role's color, e.g. "role-yellow"
 //   ctx.roles            role names in declaration order = color priority when roles overlap
+//   ctx.roleLabel(role)  the role's label, e.g. "Сравниваем" (for tooltips and screen readers)
+//   ctx.locale           language of the lesson texts: "ru", "kk" or "en"
 
 export function createSceneView(sceneEl, legendEl, lesson, { getRenderer }) {
   const roles = isObject(lesson.roles) ? lesson.roles : {};
   const ctx = Object.freeze({
     roleClass: (role) => `role-${roles[role]?.color ?? "gray"}`,
     roles: Object.freeze(Object.keys(roles)),
+    roleLabel: (role) => roles[role]?.label ?? role,
+    locale: typeof lesson.locale === "string" ? lesson.locale : "ru",
   });
 
+  // Labels and captions in the scene are in the lesson's language.
+  sceneEl.lang = ctx.locale;
+  legendEl.lang = ctx.locale;
   renderLegend(legendEl, roles, ctx);
   const blocks = lesson.structures.map((def) => createBlock(def, ctx, getRenderer));
   sceneEl.replaceChildren(...blocks.map((b) => b.section));
@@ -31,6 +38,8 @@ export function createSceneView(sceneEl, legendEl, lesson, { getRenderer }) {
       for (const block of blocks) block.destroy();
       sceneEl.replaceChildren();
       legendEl.replaceChildren();
+      sceneEl.removeAttribute("lang");
+      legendEl.removeAttribute("lang");
     },
   };
 }
